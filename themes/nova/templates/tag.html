@@ -1,0 +1,17 @@
+{{ define "tag-content" }}
+<section class="wrap section">
+  <header class="page-head">
+    <p class="eyebrow">{{ index .T "tag" }}</p>
+    <h1 class="page-title">#{{ .Taxonomy.Name }}</h1>
+    <p class="muted">{{ index .T "posts_count" }} {{ .Pagination.Total }} {{ index .T "posts_unit" }}</p>
+  </header>
+  {{ if .Posts }}
+  <div class="post-grid {{ if ne .Theme.Settings.show_cover "1" }}no-cover{{ end }}">
+    {{ range .Posts }}{{ template "postcard" (dict "Post" . "T" $.T) }}{{ end }}
+  </div>
+  {{ template "pagination" . }}
+  {{ else }}
+  <p class="muted">{{ index .T "tag_empty" }}</p>
+  {{ end }}
+</section>
+{{ end }}

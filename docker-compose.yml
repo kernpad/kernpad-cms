@@ -1,0 +1,109 @@
+services:
+  kernpad:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VERSION: "${KERNPAD_VERSION:-1.0.0}"
+    image: "${KERNPAD_IMAGE:-kernpad:${KERNPAD_VERSION:-1.0.0}}"
+    container_name: kernpad
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 20s
+    ports:
+      - "${KERNPAD_PORT:-8080}:8080"
+    environment:
+      KERNPAD_DATA_DIR: /app/data
+      KERNPAD_ADDR: 0.0.0.0:8080
+      KERNPAD_BASE_URL: "${KERNPAD_BASE_URL:-}"
+      KERNPAD_DB_DRIVER: "${KERNPAD_DB_DRIVER:-}"
+      KERNPAD_DSN: "${KERNPAD_DSN:-}"
+      # KERNPAD_DB_DRIVER: sqlite
+      # KERNPAD_TRUSTED_PROXIES: 172.16.0.0/12
+      KERNPAD_REDIS_ADDR: "${KERNPAD_REDIS_ADDR:-}"
+      KERNPAD_REDIS_PASSWORD: "${KERNPAD_REDIS_PASSWORD:-}"
+      KERNPAD_REDIS_DB: "${KERNPAD_REDIS_DB:-0}"
+      KERNPAD_MEILI_HOST: "${KERNPAD_MEILI_HOST:-}"
+      KERNPAD_MEILI_KEY: "${KERNPAD_MEILI_KEY:-}"
+      KERNPAD_MEILI_INDEX: "${KERNPAD_MEILI_INDEX:-kernpad}"
+    volumes:
+      - kernpad-data:/app/data
+      # 如需直接挂载宿主机目录，先执行 mkdir -p ./data && chown -R 10001:10001 ./data，
+      # 再把上面一行改为：- ./data:/app/data
+      # 自定义主题可挂载此目录（会覆盖镜像内默认主题）：
+      # - ./themes:/app/themes
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+
+  # 可选：共享 Redis 缓存/会话，适合多实例部署
+  #   docker compose --profile cache up -d --build
+  # 同时设置 KERNPAD_REDIS_ADDR=redis:6379
+  redis:
+    image: redis:7-alpine
+    container_name: kernpad-redis
+    restart: unless-stopped
+    profiles: ["cache"]
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # 可选：Meilisearch 全文检索
+  #   docker compose --profile search up -d --build
+  # 同时设置 KERNPAD_MEILI_HOST=http://meilisearch:7700 与 KERNPAD_MEILI_KEY
+  meilisearch:
+    image: getmeili/meilisearch:v1.11
+    container_name: kernpad-meilisearch
+    restart: unless-stopped
+    profiles: ["search"]
+    environment:
+      MEILI_ENV: production
+      MEILI_MASTER_KEY: "${KERNPAD_MEILI_KEY:-kernpad-meili-change-me}"
+      MEILI_NO_ANALYTICS: "true"
+    volumes:
+      - meili-data:/meili_data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:7700/health >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # 可选：MySQL 8.4（启用后给 KERNPAD_DB_DRIVER=mysql 与对应的 KERNPAD_DSN）
+  mysql:
+    image: mysql:8.4
+    container_name: kernpad-mysql
+    restart: unless-stopped
+    profiles: ["mysql"]
+    environment:
+      MYSQL_DATABASE: kernpad
+      MYSQL_USER: kernpad
+      MYSQL_PASSWORD: "${KERNPAD_MYSQL_PASSWORD:-kernpad-change-me}"
+      MYSQL_ROOT_PASSWORD: "${KERNPAD_MYSQL_ROOT_PASSWORD:-kernpad-root-change-me}"
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  kernpad-data:
+  redis-data:
+  meili-data:
+  mysql-data:

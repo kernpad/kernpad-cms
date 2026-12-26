@@ -1,0 +1,15 @@
+{{ define "tags-content" }}
+<section class="wrap section">
+  <header class="page-head">
+    <h1 class="page-title">{{ index .T "tags" }}</h1>
+    <p class="muted">{{ index .T "tags_hint" }}</p>
+  </header>
+  {{ if .Taxonomies }}
+  <div class="tag-cloud">
+    {{ range .Taxonomies }}<a class="chip chip-lg" href="/tags/{{ .Slug }}">#{{ .Name }} <span class="chip-count">{{ .Count }}</span></a>{{ end }}
+  </div>
+  {{ else }}
+  <p class="muted">{{ index .T "no_tags" }}</p>
+  {{ end }}
+</section>
+{{ end }}

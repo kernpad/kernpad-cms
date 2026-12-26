@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "themes": [
+    {
+      "id": "lumen",
+      "name": "Lumen",
+      "version": "1.0.0",
+      "author": "Kernpad",
+      "description": "暖色纸张风格主题，米白底、赭石强调色、更宽的行距，适合长文阅读。",
+      "download_url": "builtin:lumen.zip",
+      "sha256": "058413a711b4558f7185e45df6282daf146fef2e64aeb3cbd672104687eaa5d4"
+    }
+  ]
+}

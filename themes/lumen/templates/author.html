@@ -1,0 +1,20 @@
+{{ define "author-content" }}
+<section class="wrap section">
+  <header class="author-head card">
+    <div class="author-avatar" aria-hidden="true">{{ initials .Author.Name }}</div>
+    <div class="author-info">
+      <h1 class="page-title">{{ .Author.Name }}</h1>
+      {{ if .Author.Bio }}<p class="muted">{{ .Author.Bio }}</p>{{ end }}
+      <p class="muted small">{{ index .T "published" }} {{ .Author.PostCount }} {{ index .T "posts_unit" }}</p>
+    </div>
+  </header>
+  {{ if .Posts }}
+  <div class="post-grid {{ if ne .Theme.Settings.show_cover "1" }}no-cover{{ end }}">
+    {{ range .Posts }}{{ template "postcard" (dict "Post" . "T" $.T) }}{{ end }}
+  </div>
+  {{ template "pagination" . }}
+  {{ else }}
+  <p class="muted">{{ index .T "author_empty" }}</p>
+  {{ end }}
+</section>
+{{ end }}

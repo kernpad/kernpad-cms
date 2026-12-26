@@ -1,0 +1,41 @@
+# 运行时数据（数据库、媒体、备份、插件、日志）
+data/
+*.db
+*.db-shm
+*.db-wal
+*.db.bak
+*.db.before-restore
+
+# 本地构建产物
+kernpad.exe
+kernpad-next.exe
+kernpad-new.exe
+dist/
+web/admin/node_modules/
+web/admin/dist/
+docs/screenshots/*.tmp
+
+# 本地工具链（体积大，不入库）
+.toolchain/
+kernpad-toolchain/
+
+# 编辑器与系统
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# 本地运行与测试产物（发布到 GitHub 前补充）
+.tmp/
+tmp/
+logs/
+build/
+data-*/
+*.log
+*.err
+*.exe
+kernpad-linux-*
+node_modules/
+playwright-report/
+test-results/

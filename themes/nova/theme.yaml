@@ -1,0 +1,52 @@
+id: nova
+name: Nova
+version: 1.0.0
+author: Kernpad
+description: Kernpad 内置主题。深靛蓝紫渐变品牌、卡片式文章流、响应式排版，适配桌面与 375px 手机。
+screenshot: screenshot.png
+settings:
+  - key: hero_title
+    label: 首页大标题
+    type: text
+    default: 写下想法，让它们生长
+    help: 显示在首页顶部品牌区，留空则使用站点副标题。
+  - key: hero_subtitle
+    label: 首页副标题
+    type: textarea
+    default: Kernpad 是一个专注写作的轻量内容系统。Markdown 写作、专注排版、一条命令部署。
+  - key: hero_video
+    label: 显示品牌动画
+    type: switch
+    default: "1"
+    help: 在首页品牌区播放 Kernpad 标志动画。
+  - key: hero_cta
+    label: 主按钮文字
+    type: text
+    default: 开始阅读
+  - key: accent
+    label: 强调色
+    type: color
+    default: "#4F46E5"
+  - key: radius
+    label: 圆角
+    type: select
+    default: "16"
+    options:
+      - value: "8"
+        label: 小
+      - value: "16"
+        label: 标准
+      - value: "24"
+        label: 大
+  - key: show_reading_time
+    label: 显示阅读时长
+    type: switch
+    default: "1"
+  - key: show_cover
+    label: 列表显示封面
+    type: switch
+    default: "1"
+  - key: footer_note
+    label: 页脚补充说明
+    type: text
+    default: ''

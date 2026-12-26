@@ -1,0 +1,9 @@
+{{ define "pagination" }}
+{{ if gt .Pagination.TotalPages 1 }}
+<nav class="pagination" aria-label="pagination">
+  {{ if .Pagination.HasPrev }}<a class="page-btn" href="{{ .Pagination.PrevURL }}" rel="prev">← {{ .T.prev }}</a>{{ else }}<span class="page-btn is-disabled">← {{ .T.prev }}</span>{{ end }}
+  <span class="page-info">{{ .Pagination.Page }} / {{ .Pagination.TotalPages }}</span>
+  {{ if .Pagination.HasNext }}<a class="page-btn" href="{{ .Pagination.NextURL }}" rel="next">{{ .T.next }} →</a>{{ else }}<span class="page-btn is-disabled">{{ .T.next }} →</span>{{ end }}
+</nav>
+{{ end }}
+{{ end }}

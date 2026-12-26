@@ -1,0 +1,22 @@
+{{ define "page-content" }}
+<article class="page">
+  <div class="wrap page-wrap">
+    <nav class="breadcrumb" aria-label="{{ index .T "breadcrumb" }}"><a href="/">{{ index .T "home" }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ .Post.Title }}</span></nav>
+    <header class="post-head">
+      <h1 class="post-title">{{ .Post.Title }}</h1>
+      {{ if .Post.Excerpt }}<p class="post-excerpt">{{ .Post.Excerpt }}</p>{{ end }}
+    </header>
+    {{ if .Post.CoverURL }}<figure class="post-cover"><picture><source type="image/webp" srcset="{{ .Post.CoverURL }}?f=webp"><img src="{{ .Post.CoverURL }}" alt="" width="1200" height="630"></picture></figure>{{ end }}
+    <div class="prose">{{ safeHTML .Post.ContentHTML }}</div>
+
+    {{ if .Children }}
+    <section class="children">
+      <h2 class="section-title">{{ index .T "subpages" }}</h2>
+      <ul class="child-list">
+        {{ range .Children }}<li><a href="{{ .URL }}">{{ .Title }}<span aria-hidden="true">→</span></a></li>{{ end }}
+      </ul>
+    </section>
+    {{ end }}
+  </div>
+</article>
+{{ end }}

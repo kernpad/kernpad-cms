@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ .Title }} · {{ .Site.Title }}</title>
+<meta name="description" content="{{ .Description }}">
+<link rel="canonical" href="{{ .Canonical }}">
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:description" content="{{ .Description }}">
+<meta property="og:type" content="profile">
+{{ if .OGImage }}<meta property="og:image" content="{{ .OGImage }}">{{ end }}
+<meta name="theme-color" content="#fbf8f3">
+<link rel="icon" href="{{ .Site.FaviconURL }}">
+<style>
+:root{--ink:#221f1b;--muted:#7c746a;--line:#e7e0d5;--bg:#fbf8f3;--card:#fff;--accent:#b45309;--serif:"Songti SC","Noto Serif SC",Georgia,serif;--sans:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.shell{max-width:880px;margin:0 auto;padding:56px 22px 80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(26px,5vw,54px);box-shadow:0 24px 60px rgba(60,45,20,.06)}
+.top{display:flex;align-items:flex-start;gap:28px;flex-wrap:wrap}
+.avatar{width:116px;height:116px;border-radius:50%;object-fit:cover;border:1px solid var(--line);background:#f1ece2;flex:none}
+.avatar-fallback{width:116px;height:116px;border-radius:50%;background:linear-gradient(135deg,#fde68a,#fcd34d);display:grid;place-items:center;font-family:var(--serif);font-size:40px;color:#7c2d12;flex:none}
+.intro{min-width:220px;flex:1}
+.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,6vw,52px);line-height:1.12;letter-spacing:-.01em;margin:0 0 10px}
+.lede{color:var(--muted);font-size:16px;margin:0 0 18px;max-width:52ch}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.links a{border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:12.5px;color:#4b443c;background:#fff;transition:background .2s ease,color .2s ease}
+.links a:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rule{border:0;border-top:1px solid var(--line);margin:38px 0}
+.prose{font-size:15.8px;color:#3b352e;max-width:64ch}
+.prose h2{font-family:var(--serif);font-weight:600;font-size:26px;margin:44px 0 12px;letter-spacing:-.01em}
+.prose h2:first-child{margin-top:0}
+.prose h3{font-size:17px;margin:28px 0 8px}
+.prose p{margin:0 0 18px}
+.prose ul,.prose ol{padding-left:20px;margin:0 0 20px}
+.prose li{margin:6px 0}
+.prose a{color:var(--accent);border-bottom:1px solid rgba(180,83,9,.35)}
+.prose blockquote{margin:28px 0;padding:2px 0 2px 20px;border-left:2px solid var(--accent);font-family:var(--serif);font-size:19px;color:#4b443c}
+.prose code{background:#f4efe6;border:1px solid var(--line);border-radius:5px;padding:2px 6px;font-size:.9em}
+.prose pre{background:#2b2620;color:#f6efe3;border-radius:12px;padding:16px;overflow:auto}
+.prose img{max-width:100%;border-radius:14px;border:1px solid var(--line)}
+.sign{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:44px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.sign .admin{border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:#fff}
+footer{margin-top:26px;text-align:center;font-size:11.5px;color:#9a9184;letter-spacing:.04em}
+@media (max-width:560px){
+ .shell{padding:28px 14px 56px}
+ .card{border-radius:20px}
+ .avatar,.avatar-fallback{width:84px;height:84px;font-size:30px}
+ .top{gap:18px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <main class="card">
+    <div class="top">
+      {{ if .Content.CoverURL }}<img class="avatar" src="{{ .Content.CoverURL }}" alt="{{ .Title }}">{{ else }}<div class="avatar-fallback">{{ initial .Title }}</div>{{ end }}
+      <div class="intro">
+        <div class="eyebrow">{{ .Site.Title }} · Profile</div>
+        <h1>{{ .Title }}</h1>
+        {{ if .Description }}<p class="lede">{{ .Description }}</p>{{ end }}
+        <div class="links">
+          {{ range .Site.Social }}<a href="{{ .URL }}">{{ .Label }}</a>{{ end }}
+          {{ range .Site.FooterLinks }}<a href="{{ .URL }}">{{ .Label }}</a>{{ end }}
+        </div>
+      </div>
+    </div>
+    <hr class="rule">
+    <article class="prose">{{ .Body }}</article>
+    <div class="sign">
+      <span>© {{ .Site.Year }} {{ .Site.Title }}</span>
+      {{ if .Site.ShowAdmin }}<a class="admin" href="/admin">管理入口</a>{{ end }}
+    </div>
+  </main>
+  <footer>用 {{ .Site.Title }} 搭建 · Kernpad</footer>
+</div>
+</body>
+</html>

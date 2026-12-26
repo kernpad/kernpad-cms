@@ -1,0 +1,22 @@
+[
+  {
+    "id": "hello-badge",
+    "name": "示例徽章",
+    "version": "1.0.0",
+    "description": "在页面页脚注入一个徽章，验证 WASM 插件运行时是否正常。",
+    "author": "Kernpad",
+    "downloads": 128,
+    "verified": true,
+    "file": "hello-badge.kpkg"
+  },
+  {
+    "id": "seo-jsonld",
+    "name": "SEO 结构化数据",
+    "version": "1.0.0",
+    "description": "为文章页与独立页面注入 schema.org JSON-LD 结构化数据（Article / WebPage），供搜索引擎生成富媒体摘要。",
+    "author": "Kernpad",
+    "downloads": 0,
+    "verified": true,
+    "file": "seo-jsonld.kpkg"
+  }
+]

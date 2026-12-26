@@ -1,0 +1,29 @@
+{
+	admin off
+	grace_period 20s
+}
+
+(kernpad_backend) {
+	encode zstd gzip
+	reverse_proxy kernpad-a:8080 kernpad-b:8080 {
+		lb_policy round_robin
+		lb_try_duration 10s
+		lb_try_interval 250ms
+		health_uri /healthz
+		health_interval 2s
+		health_timeout 2s
+		fail_duration 5s
+		max_fails 1
+		header_up X-Real-IP {remote_host}
+	}
+}
+
+https://{$KERNPAD_HA_DOMAIN} {
+	tls /certs/fullchain.pem /certs/privkey.pem
+	import kernpad_backend
+}
+
+https://{$KERNPAD_HA_DOMAIN}:9443 {
+	tls /certs/fullchain.pem /certs/privkey.pem
+	reverse_proxy rustfs:9000
+}

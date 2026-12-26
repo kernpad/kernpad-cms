@@ -1,0 +1,21 @@
+{{ define "categories-content" }}
+<section class="wrap section">
+  <header class="page-head">
+    <h1 class="page-title">{{ index .T "categories" }}</h1>
+    <p class="muted">{{ index .T "categories_hint" }}</p>
+  </header>
+  {{ if .Taxonomies }}
+  <div class="tax-grid">
+    {{ range .Taxonomies }}
+    <a class="card tax-card" href="/categories/{{ .Slug }}">
+      <span class="tax-name">{{ .Name }}</span>
+      <span class="tax-count">{{ .Count }} {{ index $.T "posts_unit" }}</span>
+      {{ if .Description }}<span class="tax-desc">{{ .Description }}</span>{{ end }}
+    </a>
+    {{ end }}
+  </div>
+  {{ else }}
+  <p class="muted">{{ index .T "no_categories" }}</p>
+  {{ end }}
+</section>
+{{ end }}

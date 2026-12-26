@@ -1,0 +1,46 @@
+# Kernpad 配置示例。复制为 config.toml 后按需修改；所有项都可以用环境变量覆盖，
+# 环境变量名见每项后的注释（KERNPAD_*），优先级高于本文件。
+
+# 监听地址。
+addr = "127.0.0.1:8080"          # KERNPAD_ADDR
+
+# 站点对外地址，用于 RSS、sitemap、canonical 与邮件里的链接。
+base_url = "http://127.0.0.1:8080" # KERNPAD_BASE_URL
+
+# 数据目录：数据库、媒体、备份、插件都在这里，备份这个目录即可。
+data_dir = "data"                # KERNPAD_DATA_DIR
+
+# 以下路径留空时按 data_dir 推导，通常不需要改。
+db_path = ""                     # KERNPAD_DB
+media_dir = ""                   # KERNPAD_MEDIA_DIR
+theme_dir = "themes"             # KERNPAD_THEME_DIR
+plugin_dir = ""                  # KERNPAD_PLUGIN_DIR
+backup_dir = ""                  # KERNPAD_BACKUP_DIR
+
+# 运行环境：development / production。
+env = "development"              # KERNPAD_ENV
+
+# 会话与签名密钥；生产环境务必改成随机长字符串。
+secret = ""                      # KERNPAD_SECRET
+
+# 通过 HTTPS 提供服务时设为 true，会话 Cookie 会带上 Secure。
+cookie_secure = false            # KERNPAD_COOKIE_SECURE
+
+# 日志级别：debug / info / warn / error。
+log_level = "info"               # KERNPAD_LOG_LEVEL
+
+# 日志轮转：log_file 为空时只输出到控制台；设置文件后按 log_max_mb 切割、保留 log_keep 份。
+# 后台「设置 → 自动化 → 日志」可覆盖同名设置。
+log_file = ""                    # KERNPAD_LOG_FILE
+log_max_mb = 10                  # KERNPAD_LOG_MAX_MB
+log_keep = 5                     # KERNPAD_LOG_KEEP
+
+# Let's Encrypt（HTTP-01）：80 端口可达且域名已解析时，启动后自动申请/续期，证书写入 data/acme/。
+# 也可在后台「设置 → 自动化 → ACME」里填写，后台设置优先。
+acme_domain = ""                 # KERNPAD_ACME_DOMAIN
+acme_email = ""                  # KERNPAD_ACME_EMAIL
+
+# 数据库：sqlite / mysql / postgres。SQLite 使用 db_path（单文件，内嵌驱动）；
+# MySQL/PostgreSQL 设置 db_driver 与 dsn，含凭据时建议通过 KERNPAD_DSN 提供。
+db_driver = "sqlite"             # KERNPAD_DB_DRIVER
+dsn = ""                         # KERNPAD_DSN

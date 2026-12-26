@@ -1,0 +1,43 @@
+{{ define "header" }}
+{{ if .Site.AnnouncementEnabled }}{{ if .Site.Announcement }}
+<div class="announce-bar"><div class="wrap">{{ if .Site.AnnouncementLink }}<a href="{{ .Site.AnnouncementLink }}">{{ .Site.Announcement }}</a>{{ else }}{{ .Site.Announcement }}{{ end }}</div></div>
+{{ end }}{{ end }}
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="{{ .Site.Title }} {{ index .T "home" }}">
+      <span class="brand-mark" aria-hidden="true"><img src="/assets/brand/icon.svg" alt="" width="32" height="32" loading="eager"></span>
+      <span class="brand-name">{{ .Site.Title }}</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="sr-only">{{ index .T "open_menu" }}</span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="{{ index .T "main_nav" }}" data-nav>
+      <ul class="nav-list">
+        {{ range .Site.Nav }}
+        <li><a href="{{ .URL }}"{{ if .Active }} aria-current="page"{{ end }}>{{ .Label }}</a></li>
+        {{ end }}
+        {{ if not .Site.Nav }}
+        <li><a href="/archives"{{ if eq .Type "archives" }} aria-current="page"{{ end }}>{{ index .T "archives_nav" }}</a></li>
+        <li><a href="/categories"{{ if eq .Type "categories" }} aria-current="page"{{ end }}>{{ index .T "categories" }}</a></li>
+        {{ end }}
+      </ul>
+      <form class="nav-search" action="/search" method="get" role="search">
+        <label class="sr-only" for="nav-q">{{ index .T "search" }}</label>
+        <input id="nav-q" type="search" name="q" placeholder="{{ index .T "nav_search_ph" }}" autocomplete="off" value="{{ .Query }}" aria-autocomplete="list" aria-controls="nav-suggest">
+        <div class="nav-suggest" id="nav-suggest" role="listbox" hidden></div>
+        <button type="submit" aria-label="{{ index .T "search" }}">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+        </button>
+      </form>
+      {{ if .Site.ShowAdmin }}
+      <a class="admin-entry" href="/admin" rel="nofollow" aria-label="{{ index .T "admin_entry" }}" title="{{ index .T "admin_entry" }}">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+      </a>
+      {{ end }}
+    </nav>
+  </div>
+</header>
+{{ end }}

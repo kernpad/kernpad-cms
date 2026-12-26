@@ -1,0 +1,26 @@
+{{ define "postcard" }}
+{{ $post := .Post }}
+{{ $t := .T }}
+<article class="card postcard">
+  <a class="postcard-link" href="{{ $post.URL }}">
+    {{ if $post.CoverURL }}
+    <span class="postcard-cover"><picture>{{ if $post.CoverWebP }}<source type="image/webp" srcset="{{ $post.CoverWebP }}">{{ end }}<img src="{{ $post.CoverURL }}" alt="" loading="lazy" width="800" height="450"></picture></span>
+    {{ end }}
+    <span class="postcard-body">
+      {{ if $post.Categories }}
+      <span class="chip-row">
+        {{ range $post.Categories }}<span class="chip">{{ .Name }}</span>{{ end }}
+      </span>
+      {{ end }}
+      {{ if $post.Pinned }}<span class="badge badge-pin">{{ index $t "pin" }}</span>{{ else if $post.Featured }}<span class="badge badge-feature">{{ index $t "featured" }}</span>{{ end }}
+      <h2 class="postcard-title">{{ $post.Title }}</h2>
+      {{ if $post.Excerpt }}<span class="postcard-excerpt">{{ $post.Excerpt }}</span>{{ end }}
+      <span class="postcard-meta">
+        <time datetime="{{ dateISO $post.PublishedAt }}">{{ dateISO $post.PublishedAt }}</time>
+        <span class="dot" aria-hidden="true">·</span>
+        <span>{{ $post.AuthorName }}</span>
+      </span>
+    </span>
+  </a>
+</article>
+{{ end }}

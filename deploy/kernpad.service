@@ -1,0 +1,24 @@
+[Unit]
+Description=Kernpad
+Documentation=https://github.com/kernpad/kernpad
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=kernpad
+Group=kernpad
+WorkingDirectory=/opt/kernpad
+ExecStart=/opt/kernpad/kernpad -addr 127.0.0.1:8080
+Environment=KERNPAD_DATA_DIR=/var/lib/kernpad
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/kernpad
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target

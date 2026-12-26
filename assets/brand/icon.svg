@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Kernpad"><title>Kernpad</title>
+  <defs>
+    <linearGradient id="bg" x1="0.02" y1="0" x2="0.98" y2="1"><stop offset="0" stop-color="#100A28"/><stop offset="0.34" stop-color="#3B2276"/><stop offset="0.66" stop-color="#7B31D6"/><stop offset="1" stop-color="#C055FA"/></linearGradient>
+    <radialGradient id="lamp" cx="0.28" cy="0.10" r="0.70">
+      <stop offset="0" stop-color="#7E6BFF" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#7E6BFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="flare" cx="0.86" cy="0.92" r="0.50">
+      <stop offset="0" stop-color="#E48BFF" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#E48BFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.5" r="0.76">
+      <stop offset="0.55" stop-color="#0B0620" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0B0620" stop-opacity="0.34"/>
+    </radialGradient>
+    <radialGradient id="lift" cx="0.46" cy="0.44" r="0.46">
+      <stop offset="0" stop-color="#B98CFF" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#B98CFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0.05" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.42" stop-color="#FFFFFF" stop-opacity="0.07"/>
+      <stop offset="0.58" stop-color="#FFFFFF" stop-opacity="0.02"/>
+      <stop offset="0.9" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0.12" y1="0.05" x2="0.86" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.55" stop-color="#FAF9FF"/>
+      <stop offset="1" stop-color="#EBE5FD"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="9" stdDeviation="12" flood-color="#120A2E" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#bg)"/>
+  <rect width="1024" height="1024" rx="224" fill="url(#lamp)"/>
+  <rect width="1024" height="1024" rx="224" fill="url(#flare)"/>
+  <rect width="1024" height="1024" rx="224" fill="url(#lift)"/>
+  <rect width="1024" height="1024" rx="224" fill="url(#vig)"/>
+  <rect width="1024" height="1024" rx="224" fill="url(#sheen)"/>
+  <rect x="1.4" y="1.4" width="1021.2" height="1021.2" rx="223" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="2.8"/>
+  <path d="M287.50,300.50L283.50,307.50L282.50,311.00L282.50,712.50L285.00,720.50L291.50,728.00L296.50,731.00L301.50,732.50L390.00,732.50L398.00,729.50L405.00,723.00L407.50,718.50L409.00,713.00L409.00,568.50L412.50,568.00L573.00,724.00L583.50,730.50L590.50,732.50L731.50,732.50L737.50,729.00L738.50,727.50L738.00,723.00L519.00,517.50L512.50,514.00L504.50,512.00L420.00,512.00L415.50,510.00L412.50,507.50L409.00,500.50L409.00,310.00L406.50,303.50L401.00,297.00L394.00,293.00L391.50,292.50L301.50,292.50L295.00,294.50ZM738.00,300.00L733.00,295.00L725.50,292.50L595.50,292.50L589.50,294.50L584.50,298.00L549.00,332.00L429.50,449.50L426.50,454.50L426.50,480.00L429.00,488.50L434.50,495.00L443.50,499.00L542.50,499.00L551.00,495.50L570.50,477.50L736.50,313.50L739.50,308.00L739.50,304.00ZM604.50,463.00L599.50,472.50L599.50,567.50L600.50,571.50L603.00,575.50L618.00,590.50L623.00,594.00L627.50,595.00L726.00,594.50L733.00,591.50L737.50,587.50L740.00,583.50L742.00,577.50L742.00,472.50L740.00,467.00L734.50,460.50L729.00,457.50L725.00,456.50L616.00,456.50L609.50,459.00Z" fill="url(#mark)" fill-rule="nonzero" filter="url(#soft)"/>
+</svg>

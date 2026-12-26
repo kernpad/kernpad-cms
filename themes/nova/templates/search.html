@@ -1,0 +1,41 @@
+{{ define "search-content" }}
+<section class="wrap section">
+  <header class="page-head">
+    <h1 class="page-title">{{ .T.search }}</h1>
+    <form class="search-form" action="/search" method="get" role="search">
+      <label class="sr-only" for="q">{{ .T.search }}</label>
+      <input id="q" type="search" name="q" value="{{ .Query }}" placeholder="{{ .T.search_ph }}" autofocus>
+      <button class="btn btn-primary" type="submit">{{ .T.search_btn }}</button>
+    </form>
+  </header>
+
+  {{ if not .Query }}{{ if .Site.HotWords }}
+<div class="hot-words card">
+  <p class="hot-words-title">{{ .T.hot_words }}</p>
+  <div class="hot-words-list">{{ range .Site.HotWords }}<a class="chip" href="/search?q={{ . }}">{{ . }}</a>{{ end }}</div>
+</div>
+{{ end }}{{ end }}
+{{ if .Query }}
+  <p class="muted">{{ .T.results_for }} {{ len .Results }} {{ .T.results_unit }}</p>
+  {{ if .Results }}
+  <div class="search-results">
+    {{ range .Results }}
+    <article class="card search-hit">
+      <a href="{{ .Post.URL }}">
+        <h2 class="search-hit-title">{{ .Post.Title }}</h2>
+        {{ if .Snippet }}<p class="search-hit-snippet">{{ safeHTML .Snippet }}</p>{{ end }}
+        <p class="postcard-meta"><time datetime="{{ dateISO .Post.PublishedAt }}">{{ dateISO .Post.PublishedAt }}</time><span class="dot" aria-hidden="true">·</span>{{ .Post.AuthorName }}</p>
+      </a>
+    </article>
+    {{ end }}
+  </div>
+  {{ template "pagination" . }}
+  {{ else }}
+  <div class="empty card">
+    <p class="empty-title">{{ .T.no_results }}</p>
+    <p class="muted">{{ .T.try_other }} <a href="/archives">{{ .T.browse_all }}</a>.</p>
+  </div>
+  {{ end }}
+  {{ end }}
+</section>
+{{ end }}

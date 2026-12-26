@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ .Title }} · {{ .Site.Title }}</title>
+<meta name="description" content="{{ .Description }}">
+<link rel="canonical" href="{{ .Canonical }}">
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:description" content="{{ .Description }}">
+<meta property="og:type" content="profile">
+{{ if .OGImage }}<meta property="og:image" content="{{ .OGImage }}">{{ end }}
+<meta name="theme-color" content="#0c0c0e">
+<link rel="icon" href="{{ .Site.FaviconURL }}">
+<style>
+:root{--ink:#f4f1ea;--muted:#9c978c;--line:rgba(244,241,234,.14);--bg:#0c0c0e;--accent:#d8ff4f;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,serif;--sans:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{position:sticky;top:0;z-index:20;background:rgba(12,12,14,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.brand img{width:28px;height:28px;border-radius:8px}
+.nav-links{display:flex;gap:26px;font-size:13px;color:var(--muted)}
+.nav-links a:hover{color:var(--ink)}
+.name-block{padding:110px 0 64px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.name-block::after{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(216,255,79,.12),transparent 62%);pointer-events:none}
+.kicker{font-family:var(--sans);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(46px,8.4vw,104px);line-height:.98;letter-spacing:-.02em;margin:0 0 26px;max-width:15ch}
+.lede{max-width:52ch;color:var(--muted);font-size:16px;line-height:1.9}
+.hero-cover{margin:56px 0 0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#141416}
+.hero-cover img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover}
+.body{padding:76px 0 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:56px}
+.prose{max-width:720px;font-size:16.5px;line-height:1.95;color:#d7d2c6}
+.prose h2{font-family:var(--serif);font-weight:500;font-size:clamp(26px,3.4vw,38px);margin:64px 0 18px;letter-spacing:-.01em;color:var(--ink)}
+.prose h2:first-child{margin-top:0}
+.prose h3{font-size:19px;margin:36px 0 10px;color:var(--ink)}
+.prose p{margin:0 0 20px}
+.prose a{color:var(--accent);border-bottom:1px solid rgba(216,255,79,.4)}
+.prose ul,.prose ol{padding-left:22px;margin:0 0 22px}
+.prose li{margin:6px 0}
+.prose blockquote{margin:34px 0;padding:2px 0 2px 22px;border-left:2px solid var(--accent);color:#efece3;font-family:var(--serif);font-size:20px}
+.prose img{max-width:100%;border-radius:14px;border:1px solid var(--line)}
+.prose code{background:#1b1b1f;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:.9em}
+.prose pre{background:#131316;border:1px solid var(--line);border-radius:12px;padding:18px;overflow:auto}
+.prose hr{border:0;border-top:1px solid var(--line);margin:48px 0}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:44px 0 0}
+.gallery a{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#141416}
+.gallery img{display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s ease}
+.gallery a:hover img{transform:scale(1.03)}
+footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);font-size:12.5px}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot-links{display:flex;gap:18px}
+.ticker{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin-top:24px}
+.ticker-track{display:flex;gap:40px;white-space:nowrap;font-family:var(--serif);font-size:15px;color:var(--muted);animation:slide 26s linear infinite}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:720px){
+ .wrap{padding:0 20px}
+ .name-block{padding:64px 0 44px}
+ .nav-links{display:none}
+ .body{padding-top:48px}
+ h1{max-width:12ch}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="/">{{ if .Site.LogoURL }}<img src="{{ .Site.LogoURL }}" alt="">{{ end }}{{ .Site.Title }}</a>
+  <nav class="nav-links">{{ range .Site.Nav }}<a href="{{ .URL }}">{{ .Label }}</a>{{ end }}</nav>
+</div></header>
+<main>
+  <section class="name-block"><div class="wrap">
+    <div class="kicker">Selected works · {{ .Site.Title }}</div>
+    <h1>{{ .Title }}</h1>
+    {{ if .Description }}<p class="lede">{{ .Description }}</p>{{ end }}
+    {{ if .Content.CoverURL }}<figure class="hero-cover"><img src="{{ .Content.CoverURL }}" alt="{{ .Title }}"></figure>{{ end }}
+  </div></section>
+  <section class="body"><div class="wrap">
+    <article class="prose">{{ .Body }}</article>
+  </div></section>
+</main>
+<div class="ticker"><div class="ticker-track">
+  <span>{{ .Title }}</span><span>·</span><span>{{ .Site.Title }}</span><span>·</span><span>Open for collaboration</span><span>·</span>
+  <span>{{ .Title }}</span><span>·</span><span>{{ .Site.Title }}</span><span>·</span><span>Open for collaboration</span><span>·</span>
+</div></div>
+<footer><div class="wrap foot">
+  <span>© {{ .Site.Year }} {{ .Site.Title }}</span>
+  <span class="foot-links">{{ range .Site.FooterLinks }}<a href="{{ .URL }}">{{ .Label }}</a>{{ end }}{{ if .Site.ShowAdmin }}<a href="/admin">管理入口</a>{{ end }}</span>
+</div></footer>
+</body>
+</html>

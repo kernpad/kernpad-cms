@@ -1,0 +1,365 @@
+/* ==========================================================================
+   Kernpad Admin — 整合工作区（v23）
+   5 个主导航：工作台 / 内容中心 / 社区中心 / 生态中心 / 系统中心
+   页内 Tab 合并同类视图；低频操作放进右侧抽屉。
+   ========================================================================== */
+
+.hub-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.hub-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hub-head h1 {
+  margin: 0 0 4px;
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--kp-ink);
+  font-weight: 800;
+}
+
+.hub-head p {
+  margin: 0;
+  color: var(--kp-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.hub-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hub-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--kp-card);
+  border: 1px solid var(--kp-line-soft);
+  box-shadow: var(--kp-shadow);
+  width: fit-content;
+  max-width: 100%;
+}
+
+.hub-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--kp-ink-soft);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 9px 13px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.hub-tab:hover {
+  color: var(--kp-primary);
+  background: var(--kp-gradient-soft);
+}
+
+.hub-tab.active {
+  color: #fff;
+  background: var(--kp-gradient);
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.24);
+}
+
+.hub-tab .hub-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(79, 70, 229, 0.1);
+  color: var(--kp-primary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.hub-tab:hover .hub-tab-count {
+  background: rgba(79, 70, 229, 0.16);
+}
+
+.hub-tab.active .hub-tab-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.hub-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  margin-left: 6px;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.hub-embed {
+  min-width: 0;
+}
+
+/* 内嵌视图保留自身操作按钮，隐藏重复的标题与说明 */
+.hub-embed .page-head {
+  min-height: 0;
+  margin-bottom: 12px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.hub-embed .page-head > div:first-child {
+  display: none;
+}
+
+.hub-embed .page-head .actions {
+  margin-left: auto;
+}
+
+.hub-embed .list-tabs {
+  display: none;
+}
+
+/* 工作台由中心头部提供操作按钮，隐藏内嵌仪表盘重复的标题操作行 */
+.workbench-embed .page-head {
+  display: none;
+}
+
+.hub-embed .page-sub,
+.hub-embed .page-head h1 {
+  display: none;
+}
+
+/* 待办收件箱 / 快速预览抽屉 */
+.inbox-drawer .el-drawer__header {
+  margin-bottom: 12px;
+}
+
+.inbox-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.inbox-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.inbox-stat {
+  appearance: none;
+  border: 1px solid var(--kp-line-soft);
+  background: var(--kp-page);
+  border-radius: 12px;
+  padding: 10px;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.inbox-stat:hover {
+  border-color: var(--kp-primary);
+  transform: translateY(-1px);
+}
+
+.inbox-stat strong {
+  font-size: 20px;
+  line-height: 1.15;
+  color: var(--kp-ink);
+}
+
+.inbox-stat span {
+  font-size: 11.5px;
+  color: var(--kp-muted);
+  line-height: 1.35;
+}
+
+.inbox-section {
+  border: 1px solid var(--kp-line-soft);
+  border-radius: 14px;
+  background: var(--kp-card);
+  overflow: hidden;
+}
+
+.inbox-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--kp-line-soft);
+  font-size: 12.5px;
+  color: var(--kp-muted);
+}
+
+.inbox-section-head strong {
+  color: var(--kp-ink);
+  font-size: 13px;
+}
+
+.inbox-section-head a {
+  color: var(--kp-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.inbox-review-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--kp-line-soft);
+}
+
+.inbox-review-item:last-child {
+  border-bottom: 0;
+}
+
+.inbox-review-main {
+  min-width: 0;
+}
+
+.inbox-review-main strong {
+  display: block;
+  color: var(--kp-ink);
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inbox-review-main span {
+  display: block;
+  color: var(--kp-muted);
+  font-size: 11.5px;
+  margin-top: 2px;
+}
+
+.inbox-empty {
+  padding: 18px 13px;
+  text-align: center;
+  color: var(--kp-muted);
+  font-size: 12.5px;
+}
+
+.hub-preview-cover {
+  width: 100%;
+  height: 160px;
+  border-radius: 12px;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 14px;
+  background: var(--kp-gradient);
+}
+
+.hub-preview-cover.is-gradient {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 30px;
+}
+
+.hub-preview-title {
+  margin: 0 0 6px;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--kp-ink);
+  font-weight: 700;
+}
+
+.hub-preview-excerpt {
+  margin: 0 0 14px;
+  color: var(--kp-ink-soft);
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.hub-preview-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid var(--kp-line-soft);
+  padding-top: 12px;
+  margin-bottom: 12px;
+}
+
+.hub-preview-meta > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+}
+
+.hub-preview-meta dt {
+  color: var(--kp-muted);
+}
+
+.hub-preview-meta dd {
+  margin: 0;
+  color: var(--kp-ink);
+  text-align: right;
+}
+
+.nav-quick-label {
+  margin-top: 18px;
+}
+
+@media (max-width: 720px) {
+  .hub-head h1 {
+    font-size: 21px;
+  }
+
+  .hub-tabs {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .hub-embed .page-head {
+    align-items: flex-start;
+  }
+
+  .inbox-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

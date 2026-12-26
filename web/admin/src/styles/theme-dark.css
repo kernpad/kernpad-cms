@@ -1,0 +1,722 @@
+/* ==========================================================================
+   Kernpad Admin — 深色主题
+   做法：html.dark 下重映射设计变量与 Element Plus 变量，
+   再对少数写死浅色背景的自有组件做定点覆盖（不逐页改色）。
+   配合 element-plus/theme-chalk/dark/css-vars.css 使用。
+   ========================================================================== */
+
+html.dark {
+  color-scheme: dark;
+
+  /* 自有设计变量 */
+  --kp-primary: #8b8bf8;
+  --kp-primary-deep: #6f6ff0;
+  --kp-accent: #c084fc;
+  --kp-ink: #e6e8f4;
+  --kp-ink-soft: #b8bdd4;
+  --kp-muted: #8c92ab;
+  --kp-line: #2a2f4c;
+  --kp-line-soft: #23273f;
+  --kp-page: #0f1020;
+  --kp-card: #171a2e;
+  --kp-sidebar: #0b0a1c;
+  --kp-sidebar-deep: #08071a;
+  --kp-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --kp-shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --kp-shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --kp-gradient-soft: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(168, 85, 247, 0.2));
+
+  /* Element Plus 基础色（其 dark css-vars 已给出默认值，这里贴合品牌） */
+  --el-bg-color: #171a2e;
+  --el-bg-color-page: #0f1020;
+  --el-bg-color-overlay: #1b1f36;
+  --el-text-color-primary: #e6e8f4;
+  --el-text-color-regular: #c2c7db;
+  --el-text-color-secondary: #9aa1ba;
+  --el-text-color-placeholder: #6f7590;
+  --el-text-color-disabled: #5b6079;
+  --el-border-color: #2a2f4c;
+  --el-border-color-light: #262a45;
+  --el-border-color-lighter: #23273f;
+  --el-border-color-extra-light: #1e2238;
+  --el-border-color-dark: #33395c;
+  --el-fill-color: #1d2138;
+  --el-fill-color-light: #1b1f36;
+  --el-fill-color-lighter: #191c30;
+  --el-fill-color-extra-light: #171a2c;
+  --el-fill-color-dark: #232840;
+  --el-fill-color-darker: #282d48;
+  --el-fill-color-blank: #171a2e;
+  --el-mask-color: rgba(6, 7, 16, 0.78);
+  --el-box-shadow-light: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --el-box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+
+  /* 品牌色在深色下需要更亮的正文色、更暗的浅色底 */
+  --el-color-primary: #7c7cf5;
+  --el-color-primary-light-3: #8f8ff7;
+  --el-color-primary-light-5: #5b5bd6;
+  --el-color-primary-light-7: #3c3a92;
+  --el-color-primary-light-8: #2e2c6f;
+  --el-color-primary-light-9: #241f52;
+  --el-color-primary-dark-2: #6a6af0;
+
+  --el-color-success: #34d399;
+  --el-color-success-light-3: #2fbb8b;
+  --el-color-success-light-5: #2a7f63;
+  --el-color-success-light-7: #1f5545;
+  --el-color-success-light-8: #1a4638;
+  --el-color-success-light-9: #142f28;
+
+  --el-color-warning: #fbbf24;
+  --el-color-warning-light-3: #e0a91f;
+  --el-color-warning-light-5: #8a6a1c;
+  --el-color-warning-light-7: #5a4714;
+  --el-color-warning-light-8: #463811;
+  --el-color-warning-light-9: #2b2110;
+
+  --el-color-danger: #f87171;
+  --el-color-danger-light-3: #dc5f5f;
+  --el-color-danger-light-5: #8f3a3c;
+  --el-color-danger-light-7: #5c2628;
+  --el-color-danger-light-8: #472022;
+  --el-color-danger-light-9: #2e1618;
+
+  --el-color-info: #9aa1ba;
+  --el-color-info-light-3: #7f879f;
+  --el-color-info-light-5: #4c5269;
+  --el-color-info-light-7: #33384d;
+  --el-color-info-light-8: #282c40;
+  --el-color-info-light-9: #1d2033;
+}
+
+/* ---------- 基础元素 ---------- */
+
+html.dark body {
+  color: var(--kp-ink);
+  background: var(--kp-page);
+}
+
+html.dark a {
+  color: #a5a8fb;
+}
+
+html.dark a:hover {
+  color: #c7c9ff;
+}
+
+html.dark ::selection {
+  background: rgba(124, 124, 245, 0.32);
+}
+
+html.dark * {
+  scrollbar-color: #3a4060 transparent;
+}
+
+html.dark *::-webkit-scrollbar-thumb {
+  background: #3a4060;
+}
+
+/* ---------- 框架：顶栏 / 卡片 ---------- */
+
+html.dark .kp-topbar {
+  background: rgba(17, 19, 34, 0.88);
+  border-bottom-color: var(--kp-line-soft);
+}
+
+html.dark .kp-search-trigger {
+  background: #1b1f36;
+  border-color: var(--kp-line);
+  color: #9aa1ba;
+}
+
+html.dark .kp-search-trigger:hover {
+  background: #202540;
+}
+
+html.dark .kp-icon-btn {
+  color: #a3a9c2;
+}
+
+html.dark .kp-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+html.dark .kp-kbd {
+  background: #1b1f36;
+  border-color: var(--kp-line);
+  color: #9aa1ba;
+}
+
+html.dark .kp-collapse-btn {
+  background: var(--kp-card);
+  border-color: var(--kp-line);
+  color: #a3a9c2;
+}
+
+html.dark .kp-breadcrumb,
+html.dark .kp-user-meta .role {
+  color: var(--kp-muted);
+}
+
+html.dark .kp-card,
+html.dark .stat-card,
+html.dark .quick-tile,
+html.dark .table-card,
+html.dark .media-card,
+html.dark .ops-metric,
+html.dark .plugin-card,
+html.dark .theme-card,
+html.dark .footer-preview,
+html.dark .aside-card,
+html.dark .settings-section,
+html.dark .login-panel {
+  background: var(--kp-card);
+  border-color: var(--kp-line-soft);
+}
+
+html.dark .health-strip {
+  background: #1a1e33;
+  border-color: var(--kp-line-soft);
+}
+
+html.dark .recent-row {
+  border-bottom-color: #23273f;
+}
+
+html.dark .recent-row:hover {
+  background: #1d2138;
+}
+
+html.dark .menu-group,
+html.dark .menu-group-head {
+  border-color: var(--kp-line-soft);
+}
+
+html.dark .menu-group-head {
+  background: #1b1f36;
+}
+
+html.dark .theme-shot {
+  background: #1b1f36;
+}
+
+html.dark .db-table-row {
+  border-bottom-color: #23273f;
+}
+
+/* ---------- 表格 ---------- */
+
+html.dark .table-card .el-table,
+html.dark .el-table {
+  --el-table-bg-color: transparent;
+  --el-table-tr-bg-color: transparent;
+  --el-table-header-bg-color: #1b1f36;
+  --el-table-border-color: #23273f;
+  --el-table-row-hover-bg-color: #1f2338;
+  --el-table-text-color: var(--el-text-color-regular);
+  --el-table-header-text-color: #a3a9c2;
+  background: transparent;
+}
+
+html.dark .el-table__empty-text {
+  color: var(--kp-muted);
+}
+
+html.dark .el-table__body tr.current-row > td.el-table__cell {
+  background: rgba(124, 124, 245, 0.14);
+}
+
+/* ---------- 表单 / 设置 ---------- */
+
+html.dark .settings-nav-item {
+  color: #a3a9c2;
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+html.dark .settings-nav-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+html.dark .settings-nav-item.active {
+  background: rgba(124, 124, 245, 0.18);
+  color: #c7c9ff;
+}
+
+html.dark .settings-section-head {
+  border-bottom-color: #23273f;
+}
+
+html.dark .save-bar {
+  background: rgba(23, 26, 46, 0.95);
+  border-color: var(--kp-line);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5);
+}
+
+html.dark .kp-form-hint,
+html.dark .save-hint {
+  color: var(--kp-muted);
+}
+
+/* ---------- 编辑器 ---------- */
+
+html.dark .split-head {
+  background: #1b1f36;
+  border-bottom-color: #23273f;
+}
+
+html.dark .split-panes,
+html.dark .md-preview-pane {
+  background: var(--kp-card);
+}
+
+html.dark .md-editor {
+  color: #d8dcec;
+  background: transparent;
+}
+
+html.dark .md-editor::placeholder {
+  color: #6f7590;
+}
+
+html.dark .pane-label {
+  color: #565c78;
+}
+
+html.dark .md-body {
+  color: #cdd2e6;
+}
+
+html.dark .md-body h1,
+html.dark .md-body h2,
+html.dark .md-body h3,
+html.dark .md-body h4,
+html.dark .md-body strong {
+  color: #eef0fa;
+}
+
+html.dark .md-body blockquote {
+  background: #1d2138;
+  border-left-color: #3c3a92;
+  color: #a9afc7;
+}
+
+html.dark .md-body code {
+  background: #222640;
+  color: #c9b8ff;
+}
+
+html.dark .md-body pre {
+  background: #12152a;
+  border-color: #23273f;
+}
+
+html.dark .md-body table th {
+  background: #1b1f36;
+}
+
+html.dark .md-body table td,
+html.dark .md-body table th {
+  border-color: #23273f;
+}
+
+html.dark .draft-banner {
+  background: rgba(251, 191, 36, 0.12);
+  border-color: rgba(251, 191, 36, 0.28);
+}
+
+html.dark .cover-box {
+  background: #1b1f36;
+  border-color: var(--kp-line);
+}
+
+/* ---------- 媒体库 ---------- */
+
+html.dark .media-thumb {
+  background: #12152a;
+}
+
+html.dark .media-overlay {
+  background: linear-gradient(to top, rgba(6, 7, 16, 0.82), rgba(6, 7, 16, 0.05));
+}
+
+html.dark .media-overlay .el-button {
+  background: rgba(23, 26, 46, 0.92);
+  color: #e6e8f4;
+}
+
+html.dark .media-overlay .el-button:hover {
+  background: rgba(38, 42, 69, 0.96);
+}
+
+html.dark .media-picker-item {
+  background: #1b1f36;
+}
+
+html.dark .media-picker-item .name {
+  background: #1b1f36;
+  color: var(--kp-muted);
+}
+
+/* 白色勾选图标压在品牌色上，深色下用更深的底保证对比 */
+html.dark .media-picker-item .check {
+  background: #4f46e5;
+  color: #ffffff;
+}
+
+html.dark .upload-dropzone {
+  background: #191d31;
+  border-color: var(--kp-line);
+}
+
+html.dark .upload-dropzone:hover {
+  background: #1d2138;
+  border-color: var(--kp-primary);
+}
+
+/* ---------- 空状态 / 骨架 ---------- */
+
+html.dark .empty-state,
+html.dark .empty-state p {
+  color: var(--kp-muted);
+}
+
+html.dark .skeleton-card {
+  background: linear-gradient(90deg, #1b1f36 25%, #222741 37%, #1b1f36 63%);
+}
+
+/* ---------- 登录页 ---------- */
+
+html.dark .login-card {
+  color: var(--kp-ink);
+}
+
+/* ---------- 命令面板 / 日志 ---------- */
+
+html.dark .cmd-wrap {
+  background: var(--kp-card);
+}
+
+html.dark .cmd-input {
+  border-bottom-color: var(--kp-line-soft);
+}
+
+html.dark .cmd-item:hover,
+html.dark .cmd-item.active {
+  background: #1d2138;
+}
+
+html.dark .log-view {
+  background: #0b0d1a;
+  border: 1px solid #23273f;
+  color: #c6c2e0;
+}
+
+/* ---------- 弹层（Element Plus 用自身暗色变量，这里只补边框） ---------- */
+
+html.dark .el-popper.is-light,
+html.dark .el-dropdown__popper,
+html.dark .el-select__popper,
+html.dark .el-picker__popper {
+  border-color: var(--kp-line) !important;
+  background: var(--el-bg-color-overlay);
+}
+
+html.dark .el-popper.is-light .el-popper__arrow::before {
+  background: var(--el-bg-color-overlay);
+  border-color: var(--kp-line);
+}
+
+html.dark .el-dialog,
+html.dark .el-message-box,
+html.dark .el-drawer {
+  background: var(--el-bg-color-overlay);
+}
+
+html.dark .el-overlay {
+  background-color: rgba(6, 7, 16, 0.72);
+}
+
+/* ---------- 通知中心 ---------- */
+
+html.dark .kp-notif-pop {
+  background: var(--el-bg-color-overlay);
+  border-color: var(--kp-line);
+}
+
+html.dark .kp-notif-item:hover {
+  background: #1d2138;
+}
+
+html.dark .kp-notif-item.is-unread {
+  background: rgba(124, 124, 245, 0.1);
+}
+
+html.dark .kp-notif-head {
+  border-bottom-color: #23273f;
+}
+
+html.dark .kp-notif-foot {
+  border-top-color: #23273f;
+}
+
+/* ---------- 登录设备 ---------- */
+
+html.dark .kp-session-row {
+  border-color: #23273f;
+}
+
+html.dark .kp-session-row.is-current {
+  border-color: rgba(124, 124, 245, 0.4);
+  background: rgba(124, 124, 245, 0.08);
+}
+
+/* ---------- 编辑器大纲 ---------- */
+
+html.dark .outline-item:hover {
+  background: #1d2138;
+}
+
+html.dark .outline-item.active {
+  background: rgba(124, 124, 245, 0.18);
+  color: #c7c9ff;
+}
+
+/* ---------- 批量条 ---------- */
+
+html.dark .batch-bar {
+  background: #1b1f36;
+  border-color: var(--kp-line);
+}
+
+html.dark .ct-badge.pinned {
+  background: rgba(251, 191, 36, 0.16);
+  color: #fbbf24;
+}
+
+html.dark .ct-badge.featured {
+  background: rgba(168, 85, 247, 0.18);
+  color: #d8b4fe;
+}
+
+/* ---------- 移动端标签栏 ---------- */
+
+html.dark .kp-mobile-tabbar {
+  background: rgba(15, 16, 32, 0.96);
+  border-top-color: var(--kp-line-soft);
+}
+
+/* v1.5.1: comment contrast in dark mode */
+html.dark .comment-head strong, html.dark .comment-body, html.dark .comment-on, html.dark .comment-main { color: var(--kp-ink); }
+html.dark .comment-body { opacity: .88; }
+
+/* v1.5.2: strong text inside cards must follow dark text colour */
+html.dark .kp-card strong, html.dark .kp-card h3, html.dark .kp-card h4 { color: var(--kp-ink) !important; }
+
+/* v1.5 收尾：编辑器顶栏与大纲卡 */
+html.dark .editor-topbar {
+  background: var(--kp-card);
+  border-bottom-color: var(--kp-line);
+  color: var(--kp-ink);
+}
+
+html.dark .editor-topbar .editor-breadcrumb {
+  color: var(--kp-muted);
+}
+
+html.dark .editor-aside .outline-card {
+  flex: 0 0 auto;
+  min-height: 120px;
+}
+
+html.dark .editor-aside .outline-list {
+  max-height: 220px;
+}
+
+/* ==========================================================================
+   v1.6: 仍会露白的遗留浅色底 —— 统一用变量重映射，不逐页写死颜色
+   ========================================================================== */
+
+/* 整页 / 浮层：跟随页面或弹层底色 */
+html.dark .login-page {
+  background: var(--kp-page);
+}
+
+html.dark .cmd-dialog .el-dialog {
+  background: var(--el-bg-color-overlay);
+}
+
+/* 小部件里的白色“洞”（圆环内圈、时间轴圆点） */
+html.dark .health-ring::after,
+html.dark .timeline-item::before {
+  background: var(--kp-card);
+}
+
+/* 预览 / 概览 / 说明类浅色块 → 深色填充 */
+html.dark .footer-preview-wrap,
+html.dark .db-overview,
+html.dark .note-extra {
+  background: var(--el-fill-color-extra-light);
+}
+
+/* 小底（chip / code / 只读输入 / 预览块）→ 深色填充色 */
+html.dark .footer-preview .fp-url,
+html.dark .cover-empty,
+html.dark .file-ph,
+html.dark .link-result,
+html.dark .ops-tabs,
+html.dark .stat-chip,
+html.dark .p-version,
+html.dark .hook-tag,
+html.dark .source-tag,
+html.dark .tax-slug,
+html.dark .db-tags span,
+html.dark .db-table-row .rows,
+html.dark .redirects-block code,
+html.dark .fs-input,
+html.dark .audit-action-tag,
+html.dark .cmd-item .shortcut .kp-kbd {
+  background: var(--el-fill-color-light);
+  border-color: var(--kp-line-soft);
+}
+
+html.dark .ops-tab:hover {
+  background: var(--el-fill-color);
+}
+
+/* 警示 / 角色小块：保留暖色语义，只把浅底换成半透明 */
+html.dark .stat-chip.warn,
+html.dark .theme-note,
+html.dark .role-admin {
+  background: rgba(251, 191, 36, 0.14);
+  color: #fcd34d;
+}
+
+/* 身份卡：深色下把渐变收进卡片色，只留极淡的品牌光 */
+html.dark .identity-card {
+  background: var(--kp-card);
+  background-image: linear-gradient(180deg, rgba(124, 124, 245, 0.1), rgba(124, 124, 245, 0) 62%);
+  box-shadow: var(--kp-shadow);
+}
+
+html.dark .identity-status {
+  border-color: var(--kp-card);
+}
+
+html.dark .identity-role {
+  background: rgba(124, 124, 245, 0.18);
+  color: #c7c9ff;
+}
+
+html.dark .identity-meta,
+html.dark .identity-bio {
+  border-color: var(--kp-line-soft);
+}
+
+html.dark .identity-meta .val {
+  color: var(--kp-ink);
+}
+
+/* 任务状态徽标 / 类型下拉文字 */
+html.dark .job-status.queued {
+  background: #23273f;
+  color: #9aa1ba;
+}
+
+html.dark .job-status.running {
+  background: rgba(96, 165, 250, 0.16);
+  color: #93c5fd;
+}
+
+html.dark .job-status.done {
+  background: rgba(52, 211, 153, 0.16);
+  color: #6ee7b7;
+}
+
+html.dark .job-status.failed {
+  background: rgba(248, 113, 113, 0.16);
+  color: #fca5a5;
+}
+
+html.dark .job-opt-label {
+  color: var(--kp-ink);
+}
+
+html.dark .job-opt-desc {
+  color: var(--kp-muted);
+}
+
+/* 导入结果对话框的统计块 */
+html.dark .import-stat.ok {
+  background: rgba(52, 211, 153, 0.14);
+  color: #6ee7b7;
+}
+
+html.dark .import-stat.skip {
+  background: rgba(251, 191, 36, 0.14);
+  color: #fcd34d;
+}
+
+html.dark .import-stat.fail {
+  background: rgba(248, 113, 113, 0.14);
+  color: #fca5a5;
+}
+
+/* 对比度修正：深色主题下正文、按钮、链接与选项卡满足 WCAG AA */
+html.dark {
+  --el-text-color-placeholder: #9aa1ba;
+}
+
+html.dark .login-form .el-form-item__label {
+  color: var(--kp-ink-soft);
+}
+
+html.dark .login-links a,
+html.dark .login-lang {
+  color: var(--kp-primary);
+}
+
+html.dark .login-note,
+html.dark .login-foot,
+html.dark .lc-hint,
+html.dark .login-card .lc-sub {
+  color: #a8a4c8;
+}
+
+html.dark .ops-tab {
+  color: var(--kp-ink-soft);
+}
+
+html.dark .ops-tab:hover {
+  color: var(--kp-ink);
+}
+
+html.dark .ops-tab.active {
+  background: rgba(124, 124, 245, 0.18);
+  color: #d7d5ff;
+}
+
+html.dark .el-button--primary:not(.is-plain):not(.is-text):not(.is-link) {
+  --el-button-bg-color: #5a54d1;
+  --el-button-border-color: #5a54d1;
+  --el-button-hover-bg-color: #6862df;
+  --el-button-hover-border-color: #6862df;
+  --el-button-active-bg-color: #4a44bf;
+  --el-button-active-border-color: #4a44bf;
+  --el-button-disabled-bg-color: #3c3a7a;
+  --el-button-disabled-border-color: #3c3a7a;
+}
+
+html.dark .el-radio-button__original-radio:checked + .el-radio-button__inner {
+  background: #4f46c9 !important;
+  border-color: #4f46c9 !important;
+  box-shadow: -1px 0 0 0 #4f46c9 !important;
+  color: #fff !important;
+}
+
+html:not(.dark) .el-radio-button__original-radio:checked + .el-radio-button__inner {
+  background: #4338ca !important;
+  border-color: #4338ca !important;
+  box-shadow: -1px 0 0 0 #4338ca !important;
+  color: #fff !important;
+}

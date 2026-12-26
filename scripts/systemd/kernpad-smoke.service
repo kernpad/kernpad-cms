@@ -1,0 +1,9 @@
+[Unit]
+Description=Kernpad daily smoke check
+After=network-online.target kernpad.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash /opt/kernpad/smoke-server.sh http://127.0.0.1:18080
+Nice=10

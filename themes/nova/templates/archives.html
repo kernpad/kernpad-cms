@@ -1,0 +1,28 @@
+{{ define "archives-content" }}
+<section class="wrap section">
+  <header class="page-head">
+    <h1 class="page-title">{{ index .T "archives" }}</h1>
+    <p class="muted">{{ index .T "posts_count" }} {{ .Pagination.Total }} {{ index .T "posts_unit" }}· {{ index .T "sorted_by_time" }}</p>
+  </header>
+
+  {{ if .ArchiveGroups }}
+  {{ range .ArchiveGroups }}
+  <div class="archive-year">
+    <h2 class="archive-year-title">{{ .Year }}</h2>
+    <ul class="archive-list">
+      {{ range .Posts }}
+      <li>
+        <a href="{{ .URL }}">
+          <time datetime="{{ dateISO .PublishedAt }}">{{ dateISO .PublishedAt }}</time>
+          <span class="archive-title">{{ .Title }}</span>
+        </a>
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+  {{ end }}
+  {{ else }}
+  <p class="muted">{{ index .T "no_archives" }}</p>
+  {{ end }}
+</section>
+{{ end }}

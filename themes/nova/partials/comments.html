@@ -1,0 +1,71 @@
+{{ define "comments" }}
+<section class="comments" id="comments" aria-label="{{ index $.T "comments" }}">
+  <div class="section-head">
+    <h2 class="section-title">{{ index $.T "comments" }} <span class="count">{{ .CommentCount }}</span></h2>
+  </div>
+
+  {{ if .Notice }}<p class="notice">{{ .Notice }}</p>{{ end }}
+
+  {{ if .Comments }}
+  <ol class="comment-list">
+    {{ range .Comments }}
+    <li class="comment{{ if .ParentID }} comment-reply{{ end }}" id="comment-{{ .ID }}">
+      <div class="comment-avatar" aria-hidden="true">{{ initials .Author }}</div>
+      <div class="comment-main">
+        <p class="comment-meta"><strong>{{ .Author }}</strong>{{ if .ParentAuthor }}<span class="comment-reply-to">{{ index $.T "reply" }} @{{ .ParentAuthor }}</span>{{ end }}<time datetime="{{ .CreatedAt.Format "2006-01-02T15:04:05Z07:00" }}">{{ .CreatedAt.Format "2006-01-02 15:04" }}</time></p>
+        <div class="comment-body">{{ .Body | safeHTML }}{{ if .ImageURL }}<img class="comment-img" src="{{ .ImageURL }}" alt="" loading="lazy">{{ end }}</div>
+        <div class="comment-actions">
+          <button type="button" class="comment-like" data-comment="{{ .ID }}" aria-label="{{ index $.T "like" }}"><span class="like-heart" aria-hidden="true">♡</span><span class="like-count">{{ .LikeCount }}</span></button>
+        <button type="button" class="comment-report" data-comment="{{ .ID }}" aria-label="{{ index $.T "report" }}">{{ index $.T "report" }}</button>
+          {{ if $.CommentOK }}<a class="comment-reply-link" href="?reply={{ .ID }}#comment-form">{{ index $.T "reply" }}</a>{{ end }}
+        </div>
+      </div>
+    </li>
+    {{ end }}
+  </ol>
+  {{ else }}
+  <p class="muted">{{ index $.T "no_comments" }}</p>
+  {{ end }}
+
+  {{ if .CommentOK }}
+  <form class="comment-form card" id="comment-form" method="post" action="/comment" enctype="multipart/form-data">
+    <h3 class="form-title">{{ if .ReplyTo }}{{ index $.T "reply" }} {{ .ReplyAuthor }}{{ else }}{{ index $.T "leave_comment" }}{{ end }}</h3>
+    <input type="hidden" name="csrf" value="{{ .CSRF }}">
+    <input type="hidden" name="content_id" value="{{ .Post.ID }}">
+    {{ if .ReplyTo }}
+    <input type="hidden" name="parent_id" value="{{ .ReplyTo }}">
+    <p class="muted small">{{ index $.T "reply_to" }} {{ .ReplyAuthor }}，<a href="?comment=ok#comment-form">{{ index $.T "cancel_reply" }}</a></p>
+    {{ end }}
+    {{ if .CaptchaQuestion }}
+    <label class="field captcha-field">
+      <span>{{ index $.T "captcha" }}：{{ .CaptchaQuestion }}</span>
+      <input type="hidden" name="captcha_id" value="{{ .CaptchaID }}">
+      <input type="text" name="captcha" inputmode="numeric" maxlength="6" required autocomplete="off" placeholder="{{ index $.T "captcha_ph" }}">
+    </label>
+    {{ end }}
+    <div class="field-row">
+      <label class="field">
+        <span>{{ index $.T "nickname" }}</span>
+        <input type="text" name="author" maxlength="40" required autocomplete="nickname">
+      </label>
+      <label class="field">
+        <span>{{ index $.T "email_hint" }}</span>
+        <input type="email" name="email" maxlength="120" required autocomplete="email">
+      </label>
+    </div>
+    <label class="field">
+      <span>{{ index $.T "comment_body" }}</span>
+      <textarea name="body" rows="4" maxlength="2000"></textarea>
+    </label>
+    <label class="field"><span>{{ index $.T "image_optional" }}</span><input type="file" name="image" accept="image/jpeg,image/png,image/gif,image/webp"></label>
+    <label class="field field-inline"><input type="checkbox" name="subscribe" value="on"> <span>{{ index $.T "comment_subscribe" }}</span></label>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">{{ if .ReplyTo }}{{ index $.T "send_reply" }}{{ else }}{{ index $.T "submit" }}{{ end }}</button>
+      <span class="muted small">{{ index $.T "comment_note" }}。</span>
+    </div>
+  </form>
+  {{ else }}
+  <p class="muted">{{ index $.T "comments_closed" }}</p>
+  {{ end }}
+</section>
+{{ end }}

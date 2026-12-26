@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="{{ if and .Post .Post.Lang }}{{ .Post.Lang }}{{ else }}{{ .Site.Language }}{{ end }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ if and .Title (ne .Title .Site.Title) }}{{ .Title }} · {{ end }}{{ .Site.Title }}</title>
+  <meta name="description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Description }}{{ end }}">
+  {{ if .Robots }}<meta name="robots" content="{{ .Robots }}">{{ end }}
+  <link rel="manifest" href="/manifest.webmanifest">
+  {{ range .LangLinks }}<link rel="alternate" hreflang="{{ .Lang }}" href="{{ .URL }}">{{ end }}
+  <link rel="canonical" href="{{ .Canonical }}">
+  <meta property="og:site_name" content="{{ .Site.Title }}">
+  <meta property="og:type" content="{{ if eq .Type "post" }}article{{ else }}website{{ end }}">
+  <meta property="og:title" content="{{ if .Title }}{{ .Title }}{{ else }}{{ .Site.Title }}{{ end }}">
+  <meta property="og:description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Description }}{{ end }}">
+  <meta property="og:url" content="{{ .Canonical }}">
+  {{ if .OGImage }}<meta property="og:image" content="{{ .OGImage }}">{{ end }}
+  <meta name="twitter:card" content="{{ if .OGImage }}summary_large_image{{ else }}summary{{ end }}">
+  <meta name="theme-color" content="#1E1B4B">
+  <link rel="icon" href="{{ .Site.FaviconURL }}">
+  <link rel="apple-touch-icon" href="/assets/brand/icon-180.png">
+  <link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }} RSS" href="/feed.xml">
+  <link rel="stylesheet" href="{{ .Theme.Asset "css/style.css" }}">
+  <style>
+    :root {
+      --accent: {{ if .Theme.Settings.accent }}{{ .Theme.Settings.accent }}{{ else }}#4F46E5{{ end }};
+      --radius: {{ if .Theme.Settings.radius }}{{ .Theme.Settings.radius }}px{{ else }}16px{{ end }};
+    }
+    {{ .CustomCSS }}
+  </style>
+  {{ with index .Slots "head" }}{{ . }}{{ end }}
+</head>
+<body class="{{ .BodyClass }}">
+{{ if .PreviewTheme }}<div class="preview-banner">{{ index .T "preview_theme" }}「{{ .PreviewTheme }}」 · <a href="/preview/exit">{{ index .T "exit_preview" }}</a></div>{{ end }}
+  <a class="skip-link" href="#main">{{ index .T "skip_main" }}</a>
+  {{ template "header" . }}
+  <main id="main" class="site-main">
+    {{ if eq .Type "index" }}{{ template "index-content" . }}
+    {{ else if eq .Type "post" }}{{ template "post-content" . }}
+    {{ else if eq .Type "page" }}{{ template "page-content" . }}
+    {{ else if eq .Type "archives" }}{{ template "archives-content" . }}
+    {{ else if eq .Type "categories" }}{{ template "categories-content" . }}
+    {{ else if eq .Type "category" }}{{ template "category-content" . }}
+    {{ else if eq .Type "tags" }}{{ template "tags-content" . }}
+    {{ else if eq .Type "tag" }}{{ template "tag-content" . }}
+    {{ else if eq .Type "author" }}{{ template "author-content" . }}
+    {{ else if eq .Type "search" }}{{ template "search-content" . }}
+    {{ else }}{{ template "error-content" . }}{{ end }}
+  </main>
+  {{ template "footer" . }}
+  {{ with index .Slots "footer" }}<div class="slot slot-footer">{{ . }}</div>{{ end }}
+  <script nonce="{{ .Nonce }}">window.KP_T={{ toJSON .T }};</script>
+  <script src="{{ .Theme.Asset "js/main.js" }}" defer></script>
+  {{ if .CustomJS }}<script nonce="{{ .Nonce }}">{{ .CustomJS }}</script>{{ end }}
+  {{ with index .Slots "scripts" }}{{ . }}{{ end }}
+  <script src="/themes/nova/assets/js/pwa.js" defer></script>
+{{ if .CookieConsent }}
+<div id="kp-cookie-banner" role="dialog" aria-live="polite" style="position:fixed;left:16px;right:16px;bottom:16px;z-index:9998;max-width:640px;margin:0 auto;background:#ffffff;color:#171a2e;border:1px solid #dfe3ee;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 10px 30px rgba(23,26,46,.18);font-size:14px;line-height:1.6">
+  <span style="flex:1;min-width:200px">{{ if .CookieText }}{{ .CookieText }}{{ else }}{{ index .T "cookie_default" }}{{ end }} <a href="{{ .PrivacyURL }}" style="color:#4f46e5">{{ index .T "privacy" }}</a></span>
+  <button type="button" id="kp-cookie-ok" style="border:0;border-radius:9px;background:#4f46e5;color:#fff;padding:8px 16px;font-size:14px;cursor:pointer">{{ index .T "got_it" }}</button>
+</div>
+<script nonce="{{ .Nonce }}">
+(function(){var b=document.getElementById('kp-cookie-banner');if(!b)return;try{if(localStorage.getItem('kp_cookie_consent')==='1'){b.remove();return}}catch(e){}document.getElementById('kp-cookie-ok').addEventListener('click',function(){try{localStorage.setItem('kp_cookie_consent','1')}catch(e){}b.remove()});})();
+</script>
+{{ end }}
+</body>
+</html>

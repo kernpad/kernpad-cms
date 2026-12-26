@@ -1,0 +1,81 @@
+{{ define "footer" }}
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <div class="footer-mark" aria-hidden="true"><img src="/assets/brand/icon.svg" alt="" width="36" height="36"></div>
+      <div>
+        <p class="footer-title">{{ .Site.Title }}</p>
+        <p class="footer-tagline">{{ .Site.Tagline }}</p>
+      </div>
+    </div>
+
+    {{ if .Site.FooterLinks }}
+    <nav class="footer-links" aria-label="{{ index .T "footer_nav" }}">
+      {{ range .Site.FooterLinks }}<a href="{{ .URL }}">{{ .Label }}</a>{{ end }}
+    </nav>
+    {{ end }}
+
+    {{ if and .Site.ShowSocial .Site.Social }}
+    <div class="footer-social">
+      {{ range .Site.Social }}
+      <a href="{{ .URL }}" rel="noopener noreferrer me" target="_blank" aria-label="{{ .Label }}">{{ .Label }}</a>
+      {{ end }}
+    </div>
+    {{ end }}
+
+    {{ if .WidgetsFooter }}
+    <div class="footer-widgets">{{ .WidgetsFooter }}</div>
+    {{ end }}
+
+    <div class="footer-bottom">
+      {{ if .Site.ShowCopy }}
+      <p class="footer-copy">© {{ .Site.Year }} {{ if .Site.Copyright }}{{ .Site.Copyright }}{{ else }}{{ .Site.Title }}{{ end }}</p>
+      {{ end }}
+      {{ if .Theme.Settings.footer_note }}<p class="footer-note">{{ .Theme.Settings.footer_note }}</p>{{ end }}
+    </div>
+
+
+<noscript></noscript>
+<section class="kp-newsletter">
+  <h3>{{ index .T "subscribe_title" }}</h3>
+  <p>{{ index .T "subscribe_desc" }}</p>
+  <form id="kp-nl-form" class="kp-nl-form">
+    <input type="email" id="kp-nl-email" name="email" placeholder="{{ index .T "email_ph" }}" required aria-label="{{ index .T "email" }}">
+    <button type="submit">{{ index .T "subscribe" }}</button>
+  </form>
+  <div id="kp-nl-msg" class="kp-nl-msg" role="status"></div>
+</section>
+<div class="kp-footer-links">
+  <a href="/reader/login">{{ index .T "reader_login" }}</a>
+  <a href="/forms">{{ index .T "forms" }}</a>
+  <a href="/feed.xml">RSS</a>
+</div>
+<script nonce="{{ .Nonce }}">
+(function(){var f=document.getElementById('kp-nl-form');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var m=document.getElementById('kp-nl-msg');var em=document.getElementById('kp-nl-email').value;fetch('/api/v1/newsletter/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em})}).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})}).then(function(x){var ok=x.ok;m.textContent=ok?(window.KP_T&&window.KP_T.subscribe_ok||'订阅成功，请查收确认邮件'):(x.j&&(x.j.message||x.j.error))||(window.KP_T&&window.KP_T.subscribe_fail||'订阅失败');m.className='kp-nl-msg '+(ok?'ok':'err');if(ok)f.reset()}).catch(function(){m.textContent=(window.KP_T&&window.KP_T.network_error||'网络错误');m.className='kp-nl-msg err'})});})();
+</script>
+    {{ if or .Site.ShowICP .Site.ShowPolice }}
+    <div class="beian">
+      {{ if and .Site.ShowICP .Site.ICP }}
+      <a class="beian-item" href="{{ .Site.ICPLink }}" target="_blank" rel="noopener nofollow">
+        {{ if .Site.ICPIcon }}<img class="beian-icon" src="{{ .Site.ICPIcon }}" alt="" width="16" height="16" loading="lazy">{{ end }}
+        {{ .Site.ICP }}
+      </a>
+      {{ end }}
+      {{ if and .Site.ShowPolice .Site.Police }}
+      <a class="beian-item beian-police" href="{{ .Site.PoliceLink }}" target="_blank" rel="noopener nofollow">
+        {{ if .Site.PoliceIcon }}<img class="beian-icon" src="{{ .Site.PoliceIcon }}" alt="" width="16" height="16" loading="lazy">{{ end }}
+        {{ .Site.Police }}
+      </a>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+</footer>
+{{ if .Post }}
+<link rel="stylesheet" href="{{ .Theme.Asset "vendor/katex/katex.min.css" }}">
+<script src="{{ .Theme.Asset "vendor/katex/katex.min.js" }}" defer></script>
+<script src="{{ .Theme.Asset "vendor/katex/auto-render.min.js" }}" defer></script>
+<script src="{{ .Theme.Asset "vendor/mermaid/mermaid.min.js" }}" defer></script>
+<script src="{{ .Theme.Asset "js/rich.js" }}" defer></script>
+{{ end }}
+{{ end }}

@@ -1,0 +1,74 @@
+{{ define "index-content" }}
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Kernpad · {{ index $.T "hero_eyebrow" }}</p>
+      <h1 class="hero-title">{{ if .Theme.Settings.hero_title }}{{ .Theme.Settings.hero_title }}{{ else }}{{ .Site.Tagline }}{{ end }}</h1>
+      <p class="hero-sub">{{ if .Theme.Settings.hero_subtitle }}{{ .Theme.Settings.hero_subtitle }}{{ else }}{{ .Site.Description }}{{ end }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ if .Posts }}{{ (index .Posts 0).URL }}{{ else }}/archives{{ end }}">{{ if .Theme.Settings.hero_cta }}{{ .Theme.Settings.hero_cta }}{{ else }}{{ index $.T "start_reading" }}{{ end }}</a>
+        <a class="btn btn-ghost" href="/archives">{{ index $.T "archives" }}</a>
+      </div>
+      <ul class="hero-points">
+        <li>Markdown</li>
+        <li>SQLite / MySQL / PostgreSQL</li>
+        <li>Single binary</li>
+      </ul>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      {{ if eq .Theme.Settings.hero_video "1" }}
+      <video class="hero-video" src="/assets/brand/logo-anim-square.mp4" poster="/assets/brand/icon-512.png" autoplay muted loop playsinline preload="metadata"></video>
+      {{ else }}
+      <div class="hero-orb">
+        <svg viewBox="0 0 64 64" width="120" height="120"><defs><linearGradient id="kgh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F46E5"></stop><stop offset="1" stop-color="#A855F7"></stop></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#kgh)"></rect><path d="M20 14h8v15.5L39.5 14H49L35 29l14 21h-9.5L29 33.5V50h-9z" fill="#fff"></path></svg>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+{{ if .Featured }}
+<section class="wrap section featured-section">
+  <div class="section-head"><h2 class="section-title">{{ index $.T "featured" }}</h2><a class="section-more" href="/archives">{{ index $.T "browse_all" }} →</a></div>
+  <div class="feature-grid">
+    {{ range .Featured }}
+    <a class="feature-card" href="{{ .URL }}">
+      <span class="feature-badge">{{ index $.T "featured" }}</span>
+      <h3 class="feature-title">{{ .Title }}</h3>
+      <p class="feature-excerpt">{{ .Excerpt }}</p>
+      <span class="feature-meta">{{ dateISO .PublishedAt }} · {{ .AuthorName }}</span>
+    </a>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2 class="section-title">{{ index $.T "latest" }}</h2>
+    <a class="section-more" href="/archives">{{ index $.T "view_all" }} →</a>
+  </div>
+
+  {{ if .Posts }}
+  <div class="post-grid {{ if ne .Theme.Settings.show_cover "1" }}no-cover{{ end }}">
+    {{ range .Posts }}{{ template "postcard" (dict "Post" . "T" $.T) }}{{ end }}
+  </div>
+  {{ template "pagination" . }}
+  {{ else }}
+  <div class="empty card">
+    <p class="empty-title">{{ index $.T "no_posts" }}</p>
+    <p class="muted">{{ index $.T "no_posts_hint" }}</p>
+    <a class="btn btn-primary" href="/admin">{{ index $.T "to_admin" }}</a>
+  </div>
+  {{ end }}
+</section>
+
+{{ if .Categories }}
+<section class="wrap section">
+  <div class="section-head"><h2 class="section-title">{{ index $.T "categories" }}</h2><a class="section-more" href="/categories">{{ index $.T "all_categories" }} →</a></div>
+  <div class="chip-row chip-row-lg">
+    {{ range .Categories }}<a class="chip chip-lg" href="/categories/{{ .Slug }}">{{ .Name }} <span class="chip-count">{{ .Count }}</span></a>{{ end }}
+  </div>
+</section>
+{{ end }}
+{{ end }}

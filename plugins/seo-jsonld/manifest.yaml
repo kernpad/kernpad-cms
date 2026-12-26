@@ -1,0 +1,9 @@
+id: seo-jsonld
+name: SEO 结构化数据
+version: 1.0.0
+author: Kernpad
+description: 为文章页与独立页面注入 schema.org JSON-LD 结构化数据（Article / WebPage），供搜索引擎生成富媒体摘要。
+entry: plugin.wasm
+hooks:
+  - slot.render
+permissions: []

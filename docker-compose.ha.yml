@@ -1,0 +1,224 @@
+# Kernpad Docker HA profile: two fixed-address app services behind Caddy,
+# with MySQL 8.4 and Redis. Plain Docker Compose compatible (no Swarm needed).
+# Usage: scripts/docker-ha-up.sh up|update|status|logs
+# Requires .env (or environment): KERNPAD_VERSION, KERNPAD_MYSQL_PASSWORD,
+# KERNPAD_MYSQL_ROOT_PASSWORD, KERNPAD_REDIS_PASSWORD, KERNPAD_MEILI_KEY,
+# KERNPAD_STORAGE_ACCESS_KEY, KERNPAD_STORAGE_SECRET_KEY,
+# KERNPAD_HA_HTTP_PORT, KERNPAD_BASE_URL. Optional:
+# KERNPAD_STORAGE_ENDPOINT (browser-facing RustFS/S3 URL), KERNPAD_HA_CADDYFILE
+# (default ./deploy/Caddyfile.ha, or ./deploy/Caddyfile.ha-tls for HTTPS),
+# KERNPAD_HA_CERT_DIR (mounted at /certs for the TLS Caddyfile), and the
+# KERNPAD_HA_HTTPS_PORT / KERNPAD_HA_S3_*_PORT host port mappings.
+# When using the TLS Caddyfile also set KERNPAD_HA_DOMAIN.
+# SQLite is intentionally not supported in HA mode.
+#
+# The fixed 172.30.0.0/24 network keeps upstream addresses stable while a
+# container is recreated, so Caddy never has to wait for stale DNS entries.
+x-kernpad-common: &kernpad-common
+  build:
+    context: .
+    dockerfile: Dockerfile
+    args:
+      VERSION: "${KERNPAD_VERSION:-1.0.0}"
+  image: "${KERNPAD_IMAGE:-kernpad:${KERNPAD_VERSION:-1.0.0}}"
+  restart: unless-stopped
+  init: true
+  stop_grace_period: 20s
+  environment:
+    KERNPAD_DATA_DIR: /app/data
+    KERNPAD_ADDR: 0.0.0.0:8080
+    KERNPAD_BASE_URL: "${KERNPAD_BASE_URL:-}"
+    KERNPAD_DB_DRIVER: mysql
+    KERNPAD_DSN: "kernpad:${KERNPAD_MYSQL_PASSWORD:?set KERNPAD_MYSQL_PASSWORD}@tcp(mysql:3306)/kernpad?charset=utf8mb4&parseTime=true"
+    KERNPAD_REDIS_ADDR: "redis:6379"
+    KERNPAD_REDIS_PASSWORD: "${KERNPAD_REDIS_PASSWORD:?set KERNPAD_REDIS_PASSWORD}"
+    KERNPAD_REDIS_DB: "${KERNPAD_REDIS_DB:-0}"
+    KERNPAD_MEILI_HOST: "${KERNPAD_MEILI_HOST:-http://meilisearch:7700}"
+    KERNPAD_MEILI_KEY: "${KERNPAD_MEILI_KEY:?set KERNPAD_MEILI_KEY}"
+    KERNPAD_MEILI_INDEX: "${KERNPAD_MEILI_INDEX:-kernpad}"
+    KERNPAD_STORAGE_DRIVER: "${KERNPAD_STORAGE_DRIVER:-s3}"
+    KERNPAD_STORAGE_ENDPOINT: "${KERNPAD_STORAGE_ENDPOINT:-http://127.0.0.1:9000}"
+    KERNPAD_STORAGE_INTERNAL_ENDPOINT: "${KERNPAD_STORAGE_INTERNAL_ENDPOINT:-http://rustfs:9000}"
+    KERNPAD_STORAGE_REGION: "${KERNPAD_STORAGE_REGION:-us-east-1}"
+    KERNPAD_STORAGE_BUCKET: "${KERNPAD_STORAGE_BUCKET:-kernpad-media}"
+    KERNPAD_STORAGE_ACCESS_KEY: "${KERNPAD_STORAGE_ACCESS_KEY:?set KERNPAD_STORAGE_ACCESS_KEY}"
+    KERNPAD_STORAGE_SECRET_KEY: "${KERNPAD_STORAGE_SECRET_KEY:?set KERNPAD_STORAGE_SECRET_KEY}"
+    KERNPAD_STORAGE_PATH_PREFIX: "${KERNPAD_STORAGE_PATH_PREFIX:-media}"
+    KERNPAD_STORAGE_FORCE_PATH_STYLE: "${KERNPAD_STORAGE_FORCE_PATH_STYLE:-1}"
+    KERNPAD_STORAGE_PRIVATE: "${KERNPAD_STORAGE_PRIVATE:-1}"
+    KERNPAD_STORAGE_PUBLIC_BASE: "${KERNPAD_STORAGE_PUBLIC_BASE:-}"
+  volumes:
+    - kernpad-data:/app/data
+  depends_on:
+    mysql:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+    meilisearch:
+      condition: service_healthy
+    rustfs:
+      condition: service_healthy
+    rustfs-init:
+      condition: service_completed_successfully
+  healthcheck:
+    test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+    interval: 5s
+    timeout: 5s
+    retries: 12
+    start_period: 10s
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+services:
+  kernpad-a:
+    <<: *kernpad-common
+    networks:
+      kernpad-net:
+        ipv4_address: 172.30.0.10
+
+  kernpad-b:
+    <<: *kernpad-common
+    networks:
+      kernpad-net:
+        ipv4_address: 172.30.0.11
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      KERNPAD_HA_DOMAIN: "${KERNPAD_HA_DOMAIN:-localhost}"
+    ports:
+      - "${KERNPAD_HA_HTTP_PORT:-8080}:80"
+      - "${KERNPAD_HA_HTTPS_PORT:-18443}:443"
+      - "${KERNPAD_HA_S3_HTTP_PORT:-9000}:9000"
+      - "${KERNPAD_HA_S3_HTTPS_PORT:-19443}:9443"
+    volumes:
+      - "${KERNPAD_HA_CADDYFILE:-./deploy/Caddyfile.ha}:/etc/caddy/Caddyfile:ro"
+      - "${KERNPAD_HA_CERT_DIR:-./deploy/certs}:/certs:ro"
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      kernpad-a:
+        condition: service_healthy
+      kernpad-b:
+        condition: service_healthy
+    networks:
+      kernpad-net:
+        ipv4_address: 172.30.0.2
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${KERNPAD_REDIS_PASSWORD:?set KERNPAD_REDIS_PASSWORD}"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$KERNPAD_REDIS_PASSWORD\" ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    environment:
+      KERNPAD_REDIS_PASSWORD: "${KERNPAD_REDIS_PASSWORD}"
+    networks:
+      kernpad-net:
+        ipv4_address: 172.30.0.4
+
+  meilisearch:
+    image: getmeili/meilisearch:v1.12
+    restart: unless-stopped
+    environment:
+      MEILI_ENV: production
+      MEILI_MASTER_KEY: "${KERNPAD_MEILI_KEY:?set KERNPAD_MEILI_KEY}"
+      MEILI_NO_ANALYTICS: "true"
+    volumes:
+      - meili-data:/meili_data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:7700/health >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    networks:
+      kernpad-net:
+        ipv4_address: 172.30.0.5
+
+  rustfs:
+    image: rustfs/rustfs:latest
+    restart: unless-stopped
+    environment:
+      RUSTFS_ACCESS_KEY: "${KERNPAD_STORAGE_ACCESS_KEY:?set KERNPAD_STORAGE_ACCESS_KEY}"
+      RUSTFS_SECRET_KEY: "${KERNPAD_STORAGE_SECRET_KEY:?set KERNPAD_STORAGE_SECRET_KEY}"
+      RUSTFS_ADDRESS: "0.0.0.0:9000"
+      RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_CONSOLE_ADDRESS: "0.0.0.0:9001"
+      RUSTFS_VOLUMES: "/data"
+      RUSTFS_CORS_ALLOWED_ORIGINS: "${KERNPAD_STORAGE_CORS_ORIGIN:-*}"
+    volumes:
+      - rustfs-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9000/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    networks:
+      kernpad-net:
+        ipv4_address: 172.30.0.6
+
+  rustfs-init:
+    image: amazon/aws-cli:latest
+    restart: "no"
+    depends_on:
+      rustfs:
+        condition: service_healthy
+    environment:
+      AWS_ACCESS_KEY_ID: "${KERNPAD_STORAGE_ACCESS_KEY:?set KERNPAD_STORAGE_ACCESS_KEY}"
+      AWS_SECRET_ACCESS_KEY: "${KERNPAD_STORAGE_SECRET_KEY:?set KERNPAD_STORAGE_SECRET_KEY}"
+      AWS_DEFAULT_REGION: "${KERNPAD_STORAGE_REGION:-us-east-1}"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >
+        aws s3api head-bucket --bucket '${KERNPAD_STORAGE_BUCKET:-kernpad-media}' --endpoint-url http://rustfs:9000 2>/dev/null ||
+        aws s3api create-bucket --bucket '${KERNPAD_STORAGE_BUCKET:-kernpad-media}' --endpoint-url http://rustfs:9000
+    networks:
+      kernpad-net:
+        ipv4_address: 172.30.0.7
+
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: kernpad
+      MYSQL_USER: kernpad
+      MYSQL_PASSWORD: "${KERNPAD_MYSQL_PASSWORD:?set KERNPAD_MYSQL_PASSWORD}"
+      MYSQL_ROOT_PASSWORD: "${KERNPAD_MYSQL_ROOT_PASSWORD:?set KERNPAD_MYSQL_ROOT_PASSWORD}"
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      kernpad-net:
+        ipv4_address: 172.30.0.3
+
+networks:
+  kernpad-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+
+volumes:
+  kernpad-data:
+  redis-data:
+  mysql-data:
+  meili-data:
+  rustfs-data:
+  caddy-data:
+  caddy-config:

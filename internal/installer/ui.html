@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Kernpad 图形安装向导</title>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#19152d;--ink-2:#37324c;--muted:#716b82;--dim:#9b95a8;
+  --paper:#fbf9f5;--paper-2:#f6f2ea;--card:#ffffff;--line:#e9e3d9;--line-2:#ded7cb;
+  --brand:#5f4bff;--brand-2:#8a62ff;--violet:#b06cff;--cyan:#32cfd9;
+  --ok:#1e9b7a;--warn:#b5762a;--bad:#c24e5e;
+  --night:#120f2b;--night-2:#1b1540;--night-line:rgba(255,255,255,.1);
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Cascadia Mono",monospace;
+  --sans:"Inter","SF Pro Text","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --serif:"Noto Serif SC","Songti SC","STSong","Source Han Serif SC","SimSun",Georgia,"Times New Roman",serif;
+  --shadow:0 18px 46px rgba(41,30,80,.08);
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.6;
+  background:
+    radial-gradient(1100px 700px at 8% -12%,rgba(118,96,255,.16),transparent 62%),
+    radial-gradient(900px 600px at 104% 6%,rgba(80,214,224,.1),transparent 58%),
+    radial-gradient(900px 700px at 50% 118%,rgba(176,108,255,.09),transparent 60%),
+    #ece7df;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;z-index:0;
+  background-image:radial-gradient(rgba(28,20,60,.12) .6px,transparent .7px);
+  background-size:22px 22px;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.55),transparent 60%);
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.55),transparent 60%);
+}
+::selection{background:rgba(95,75,255,.22)}
+a{color:inherit}
+button{font-family:inherit}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+
+/* ---------- shell ---------- */
+.shell{
+  position:relative;z-index:1;
+  max-width:1480px;margin:26px auto;display:grid;grid-template-columns:384px minmax(0,1fr);
+  border-radius:32px;overflow:clip;
+  background:var(--paper);
+  border:1px solid rgba(255,255,255,.65);
+  box-shadow:0 40px 100px rgba(36,24,72,.18),0 2px 0 rgba(255,255,255,.7) inset;
+}
+.rail{
+  position:relative;background:
+    radial-gradient(520px 420px at 88% 4%,rgba(128,91,255,.34),transparent 66%),
+    radial-gradient(480px 420px at 0% 96%,rgba(48,197,214,.16),transparent 62%),
+    linear-gradient(165deg,#15102f 0%,#1b1440 46%,#120e28 100%);
+  color:#f4f1ff;
+}
+.rail::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.1) .7px,transparent .8px);
+  background-size:20px 20px;opacity:.45;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.75),transparent 78%);
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.75),transparent 78%);
+}
+.rail-inner{
+  position:sticky;top:0;height:100vh;min-height:640px;overflow:auto;scrollbar-width:none;
+  display:flex;flex-direction:column;padding:34px 34px 28px;gap:22px;
+}
+.rail-inner::-webkit-scrollbar{display:none}
+.brand{display:flex;align-items:center;gap:12px;position:relative;z-index:1;text-decoration:none}
+.mark{width:44px;height:44px;flex:none;border-radius:14px;box-shadow:0 12px 26px rgba(86,62,255,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+.brand-copy{display:flex;flex-direction:column;line-height:1.2}
+.brand-copy strong{font-size:20px;letter-spacing:.4px;font-weight:700;color:#fff}
+.brand-copy small{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#aaa2cf;margin-top:4px}
+.rail-ver{
+  margin-left:auto;font-size:10.5px;letter-spacing:.06em;padding:5px 9px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#d9d3f8;white-space:nowrap;
+}
+.rail-story{position:relative;z-index:1;margin-top:8px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#a99fe0}
+.kicker::before{content:"";width:18px;height:1px;background:rgba(190,178,255,.6)}
+.rail-story h1{
+  margin:14px 0 14px;font-family:var(--serif);font-weight:600;font-size:39px;line-height:1.32;letter-spacing:.2px;
+  color:#fbf9ff;text-wrap:balance;
+}
+.rail-story h1 .grad{
+  background:linear-gradient(100deg,#c9b9ff 0%,#8ee8f2 78%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.rail-story p{margin:0;color:#b9b2d6;font-size:13.5px;line-height:1.85;max-width:300px}
+.orbit{position:relative;z-index:1;height:214px;margin:2px 0 0;display:flex;align-items:center;justify-content:center}
+.orbit svg{width:240px;height:240px;overflow:visible}
+.orbit .ring{fill:none;stroke:rgba(193,181,255,.36);stroke-width:1}
+.orbit .ring.thin{stroke:rgba(130,231,240,.42);stroke-dasharray:2 7;stroke-linecap:round}
+.orbit .ring.spin{transform-origin:180px 180px;animation:spin 46s linear infinite}
+.orbit .ring.spin-rev{transform-origin:180px 180px;animation:spin 64s linear infinite reverse}
+.orbit .arc{fill:none;stroke:url(#ringGrad);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:190 380}
+.orbit .sat{fill:#fff}
+.orbit .sat-glow{fill:rgba(150,130,255,.25)}
+.orbit .core{filter:drop-shadow(0 10px 26px rgba(128,96,255,.65))}
+.orbit-chip{
+  position:absolute;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;
+  font-size:10.5px;color:#eee9ff;background:rgba(28,22,58,.72);border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(10px);box-shadow:0 10px 24px rgba(0,0,0,.25);white-space:nowrap;
+}
+.orbit-chip i{width:6px;height:6px;border-radius:50%;background:#58e2c2;display:inline-block;box-shadow:0 0 0 3px rgba(88,226,194,.15)}
+.orbit-chip.chip-a{left:2px;top:34px}
+.orbit-chip.chip-b{right:0;bottom:34px}
+.orbit-chip.chip-b i{background:#8fe9f3;box-shadow:0 0 0 3px rgba(143,233,243,.15)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rail-points{list-style:none;margin:0;padding:0;position:relative;z-index:1;display:flex;flex-direction:column;gap:0;border-top:1px solid rgba(255,255,255,.1)}
+.rail-points li{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.rail-points .num{font-family:var(--mono);font-size:10px;color:#9187c2;letter-spacing:.08em;padding-top:3px}
+.rail-points b{display:block;font-size:12.5px;font-weight:600;color:#efecff;letter-spacing:.2px}
+.rail-points small{display:block;font-size:11px;color:#a69fc4;margin-top:1px}
+.rail-foot{margin-top:auto;position:relative;z-index:1;font-size:10.5px;letter-spacing:.08em;color:#8d85b0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* ---------- workspace ---------- */
+.workspace{
+  min-width:0;padding:30px 44px 34px;position:relative;
+  background:
+    radial-gradient(760px 520px at 98% -8%,rgba(124,100,255,.09),transparent 66%),
+    radial-gradient(680px 440px at 50% 108%,rgba(66,207,217,.06),transparent 60%),
+    var(--paper);
+}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.crumb{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.crumb .dot{width:6px;height:6px;border-radius:50%;background:#2ab896;box-shadow:0 0 0 4px rgba(42,184,150,.13)}
+.crumb .sep{color:#c9c2d2}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.token-pill,.ver-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font-size:11px;color:#625c75;background:rgba(255,255,255,.72);border:1px solid var(--line);white-space:nowrap}
+.token-pill svg{width:12px;height:12px;color:#7b66ff}
+.ver-pill b{color:var(--ink);font-weight:700;font-family:var(--mono);font-size:11px}
+
+.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;padding:30px 2px 24px}
+.eyebrow{display:block;font-size:10px;letter-spacing:.2em;color:var(--dim);font-weight:700;text-transform:uppercase;margin-bottom:8px}
+.intro h2{margin:0 0 10px;font-family:var(--serif);font-weight:600;font-size:36px;line-height:1.3;letter-spacing:.2px;color:var(--ink);text-wrap:balance}
+.intro p{margin:0;max-width:640px;color:var(--muted);font-size:13.5px;line-height:1.8}
+.intro-star{width:64px;height:64px;flex:none;border-radius:50%;border:1px solid #e6dfd3;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#fff,#f2ecdf);box-shadow:inset 0 0 0 6px rgba(255,255,255,.5);color:#8a73ff;margin-bottom:6px}
+.intro-star svg{width:26px;height:26px}
+
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.metric{display:flex;align-items:center;gap:13px;padding:16px 16px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px rgba(40,30,80,.035);min-width:0}
+.metric-ic{width:40px;height:40px;flex:none;border-radius:13px;display:grid;place-items:center;background:#f1edff;color:#6952ff}
+.metric-ic svg{width:18px;height:18px}
+.metric:nth-child(2) .metric-ic{background:#eaf9f8;color:#1f9c9f}
+.metric:nth-child(3) .metric-ic{background:#fff4e6;color:#b77a2d}
+.metric-body{min-width:0;display:flex;flex-direction:column;gap:2px}
+.metric .label{font-size:10.5px;letter-spacing:.08em;color:var(--dim);text-transform:uppercase;font-weight:600}
+.metric b{font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.1px}
+.metric b.mono{font-family:var(--mono);font-size:12.5px;font-weight:600}
+.metric b.ok{color:var(--ok)}
+.metric b.warn{color:var(--warn)}
+
+.notice{display:none;align-items:flex-start;gap:12px;margin-bottom:18px;padding:14px 16px;border-radius:16px;border:1px solid #cfe9df;background:linear-gradient(135deg,#f3fbf7,#f7fcf9);color:#255b4c;font-size:12.5px;line-height:1.7}
+.notice.show{display:flex}
+.notice svg{width:18px;height:18px;flex:none;margin-top:2px;color:#1f9d7a}
+.notice b{color:#174b3d}
+.notice p{margin:2px 0 0;color:#467668}
+
+.main-grid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,.68fr);gap:18px;align-items:start}
+.lower-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:stretch}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0;overflow:hidden}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:22px 24px 16px;border-bottom:1px solid #f0ebe2}
+.panel-head h3{margin:0;font-size:17px;font-weight:700;letter-spacing:.1px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.panel-head .sub{color:var(--dim);font-size:11.5px;font-weight:400}
+.panel-head .eyebrow{margin-bottom:6px}
+.panel-body{padding:20px 24px 24px}
+.step-count{font-family:var(--mono);font-size:10.5px;color:#a19aae;padding:5px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;background:#fcfbf8}
+
+.group{margin-bottom:22px}
+.group-title{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ink-2);text-transform:uppercase}
+.group-title .line{flex:1;height:1px;background:linear-gradient(90deg,#ece6dd,transparent)}
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field.span2{grid-column:1/-1}
+.field label{font-size:12.5px;font-weight:600;color:#3b3550;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.field label em{font-style:normal;font-weight:500;color:var(--dim);font-size:11px}
+.field input,.field select,.field textarea{
+  width:100%;min-width:0;height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line-2);
+  background:#fdfcfa;color:var(--ink);font-size:13.5px;font-family:inherit;outline:none;
+  transition:border-color .16s,box-shadow .16s,background .16s;
+}
+.field textarea{height:auto;min-height:82px;padding:11px 14px;resize:vertical;line-height:1.6}
+.field input::placeholder,.field textarea::placeholder{color:#b1abb9}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:#c9c0b0}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#6d59ff;box-shadow:0 0 0 4px rgba(109,89,255,.12);background:#fff}
+.field select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23716b82' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.field .hint{font-size:11.5px;color:var(--dim);line-height:1.65}
+.field .hint code{font-family:var(--mono);font-size:10.5px;color:#6c6480}
+
+.db-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.db-card{
+  display:flex;align-items:center;gap:10px;padding:11px 12px;text-align:left;border-radius:14px;border:1px solid var(--line);
+  background:#fdfcfa;color:var(--ink-2);cursor:pointer;transition:border-color .16s,box-shadow .16s,background .16s,transform .12s;min-width:0;
+}
+.db-card:hover:not(:disabled){border-color:#cfc6f7;transform:translateY(-1px);background:#fff}
+.db-card .db-ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;background:#f2efe9;color:#7f7790}
+.db-card .db-ic svg{width:16px;height:16px}
+.db-card .db-txt{min-width:0;display:flex;flex-direction:column;gap:1px}
+.db-card b{font-size:12.5px;font-weight:700;line-height:1.35;white-space:nowrap}
+.db-card small{font-size:10.5px;color:var(--dim);line-height:1.45}
+.db-card.active{border-color:#705cff;background:linear-gradient(150deg,#f8f6ff,#fff);box-shadow:0 8px 22px rgba(95,75,255,.12),inset 0 0 0 1px rgba(112,92,255,.35)}
+.db-card.active .db-ic{background:#6450ff;color:#fff}
+.db-card.active b{color:#2f2387}
+.driver-hint{font-size:11.5px;color:var(--dim);margin:0 0 2px;line-height:1.65}
+#dbFields{display:none;margin-top:14px;padding:16px;border-radius:14px;background:#faf8f4;border:1px solid #efe9df}
+#dbFields.show{display:block}
+#dbFields .field-grid{margin-bottom:14px}
+#dbFields .field:last-child{margin-bottom:0}
+
+.advanced{margin-top:4px;border:1px solid #ece5db;border-radius:16px;background:linear-gradient(180deg,#fbf9f5,#f8f4ed);overflow:hidden}
+.advanced summary{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;list-style:none;user-select:none}
+.advanced summary::-webkit-details-marker{display:none}
+.advanced summary:focus-visible{outline:2px solid #7866ff;outline-offset:-2px;border-radius:16px}
+.adv-ic{width:32px;height:32px;flex:none;border-radius:10px;display:grid;place-items:center;background:#fff;border:1px solid #eae3d8;color:#7e6aee}
+.adv-ic svg{width:16px;height:16px}
+.adv-text{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}
+.adv-text b{font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.adv-text small{font-size:11px;color:var(--dim)}
+.adv-chev{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid #eae3d8;color:#8b83a0;transition:transform .2s}
+.adv-chev svg{width:11px;height:11px}
+.advanced[open] .adv-chev{transform:rotate(180deg)}
+.adv-body{padding:2px 16px 18px;border-top:1px solid #eee7dd}
+.adv-body .field-grid{margin-top:14px}
+.adv-body .field:last-child{margin-top:14px}
+
+.existing-panel{display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:16px;border:1px solid #e3dbfb;background:linear-gradient(135deg,#f8f5ff,#fdfcff);margin-bottom:18px}
+.existing-panel h4{margin:0;font-size:13.5px;font-weight:700;color:#34286d}
+.existing-panel p{margin:0;font-size:12px;color:#756c91;line-height:1.7}
+.ex-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ex-item{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.7);border:1px solid #ebe5f8;min-width:0}
+.ex-item span{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#9a91b5;font-weight:600}
+.ex-item b{font-size:12.5px;font-weight:650;color:#352c58;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--mono);font-weight:600}
+.ex-item b.txt{font-family:var(--sans);font-weight:600}
+
+.actions{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:20px;padding-top:20px;border-top:1px solid #f0ebe2}
+.action-copy{min-width:180px;flex:1;display:flex;flex-direction:column;gap:2px}
+.action-copy b{font-size:13px;font-weight:700;color:var(--ink-2)}
+.action-copy small{font-size:11.5px;color:var(--dim);line-height:1.55}
+.action-btns{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+button{font-family:inherit;font-size:13px;cursor:pointer;border-radius:12px;transition:transform .12s,filter .15s,background .15s,border-color .15s,box-shadow .15s;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line-2);background:#fff;color:var(--ink-2);padding:10px 14px;min-height:44px}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none!important;filter:none!important}
+button:focus-visible{outline:2px solid #705cff;outline-offset:2px}
+button svg{width:15px;height:15px}
+button.ghost{background:#fff;color:var(--ink-2);border-color:var(--line-2);font-weight:600}
+button.ghost:hover:not(:disabled){background:#faf8f4;border-color:#cfc6ba;transform:translateY(-1px)}
+button.primary{
+  border:0;color:#fff;font-weight:700;font-size:14px;min-height:50px;padding:0 22px;
+  background:linear-gradient(135deg,#5642f2 0%,#7358ff 48%,#9f66ff 100%);
+  box-shadow:0 14px 30px rgba(86,66,242,.3),inset 0 1px 0 rgba(255,255,255,.22);
+}
+button.primary:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.06)}
+button.primary:active:not(:disabled){transform:translateY(0)}
+.btn-arrow{width:16px;height:16px;flex:none}
+#btnRefresh{min-height:44px;padding:0 15px;font-size:12.5px}
+#btnRefresh svg{width:14px;height:14px}
+
+.result{display:none;margin-top:16px;padding:16px 18px;border-radius:16px;border:1px solid #c9e8dc;background:linear-gradient(135deg,#f1fbf7,#f8fdfb)}
+.result.show{display:block}
+.result-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.result-ic{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:#1f9d7a;color:#fff;flex:none}
+.result-ic svg{width:14px;height:14px}
+.result h4{margin:0;color:#175b48;font-size:13.5px;font-weight:700}
+.result p{margin:0 0 12px;color:#426f61;font-size:12.5px;line-height:1.7}
+.result a{display:inline-flex;align-items:center;gap:7px;color:#fff;text-decoration:none;font-weight:700;font-size:12.5px;padding:10px 15px;border-radius:11px;background:linear-gradient(135deg,#1f9d7a,#23b194);box-shadow:0 10px 22px rgba(31,157,122,.22)}
+.result a:hover{filter:brightness(1.05)}
+.result .next{margin-top:10px;color:#6b9185;font-size:11.5px;line-height:1.7}
+
+/* ops panel */
+.ops-panel .panel-body{padding:18px 18px 20px}
+.ops-lead{margin:0 0 14px;color:var(--muted);font-size:12px;line-height:1.7}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.quick button.op-card{
+  flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;padding:12px 12px 11px;text-align:left;
+  border-radius:14px;background:#fbfaf7;border:1px solid #ece6dc;min-height:86px;color:var(--ink-2);
+}
+.quick button.op-card:hover:not(:disabled){background:#fff;border-color:#d6cdf4;transform:translateY(-2px);box-shadow:0 10px 24px rgba(60,44,120,.08)}
+.op-ic{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#f0ecff;color:#6b54f4;flex:none}
+.op-ic svg{width:14px;height:14px}
+.op-txt{display:flex;flex-direction:column;gap:0;min-width:0}
+.op-txt b{font-size:12px;font-weight:700;white-space:nowrap}
+.op-txt small{font-size:10.5px;color:var(--dim);line-height:1.5}
+.quick button[data-action="status"] .op-ic{background:#e9f8f6;color:#1a9c9e}
+.quick button[data-action="plan"] .op-ic{background:#fff3e3;color:#b37725}
+.quick button[data-action="backup"] .op-ic{background:#f0ecff;color:#6b54f4}
+.quick button[data-action="backups"] .op-ic{background:#eef4ff;color:#4d7be3}
+.quick button[data-action="verify-backup"] .op-ic{background:#eaf8ee;color:#2a9b5a}
+.quick button[data-action="rollback"] .op-ic{background:#fff0f1;color:#c65a67}
+.quick button[data-action="uninstall"]{background:#fffafa;border-color:#f2dfe1;color:#b2515d}
+.quick button[data-action="uninstall"]:hover:not(:disabled){background:#fff5f5;border-color:#eccacd;box-shadow:0 10px 24px rgba(180,60,70,.08)}
+.quick button[data-action="uninstall"] .op-ic{background:#fbe7e9;color:#c24e5e}
+.quick button[data-action="uninstall"] .op-txt small{color:#c28f95}
+
+/* terminals */
+.terminal{border-radius:15px;overflow:hidden;background:#120f28;border:1px solid rgba(20,15,50,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.terminal-top{display:flex;align-items:center;gap:10px;padding:9px 13px;background:#0d0a20;color:#8c85ad;font-size:10.5px;font-family:var(--mono);letter-spacing:.03em}
+.term-dots{display:flex;gap:4px}
+.term-dots i{width:7px;height:7px;border-radius:50%;background:#3c355e;display:block}
+.term-dots i:nth-child(1){background:#ff6b7a;opacity:.75}
+.term-dots i:nth-child(2){background:#f4bd5d;opacity:.75}
+.term-dots i:nth-child(3){background:#4dd6a5;opacity:.75}
+.status-text{
+  margin:0;padding:15px 16px 17px;border:0;background:transparent;color:#c8c2ea;
+  font-family:var(--mono);font-size:11.3px;line-height:1.8;white-space:pre-wrap;word-break:break-word;
+  max-height:250px;min-height:178px;overflow:auto;scrollbar-width:thin;scrollbar-color:#3b335f transparent;
+}
+#log{
+  margin:0;padding:15px 16px 17px;min-height:250px;max-height:430px;overflow:auto;
+  font-family:var(--mono);font-size:11.3px;line-height:1.8;color:#cac3e9;background:transparent;
+  white-space:pre-wrap;word-break:break-word;scrollbar-width:thin;scrollbar-color:#3b335f transparent;
+}
+#log .placeholder{color:#655e85}
+.log-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:22px 24px 16px;border-bottom:1px solid #f0ebe2}
+.log-head h3{margin:0;font-size:17px;font-weight:700}
+.job-state{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);padding:5px 10px;border-radius:999px;background:#faf8f4;border:1px solid var(--line);white-space:nowrap}
+.state-dot{width:6px;height:6px;border-radius:50%;background:#a7a1b1}
+.job-state.running .state-dot{background:#e0a13c;animation:pulse 1.15s ease-in-out infinite}
+.job-state.running{color:#94631f;background:#fff8ec;border-color:#f0e1c8}
+.job-state.ok .state-dot{background:#27ae86}
+.job-state.ok{color:#1c7f63;background:#f0faf6;border-color:#d3ecdf}
+.job-state.bad .state-dot{background:#d35b6a}
+.job-state.bad{color:#b14856;background:#fff5f5;border-color:#f1d7da}
+@keyframes pulse{0%,100%{opacity:.35;transform:scale(.82)}50%{opacity:1;transform:scale(1.12)}}
+
+.source-strip{margin-top:18px;padding:20px 24px 22px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(160deg,#f7f4ee,#fbf9f5);box-shadow:0 10px 28px rgba(41,30,80,.04)}
+.source-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.source-head .eyebrow{margin:0}
+.source-head h3{margin:0;font-size:15px;font-weight:700}
+.source-head .sub{color:var(--dim);font-size:11.5px;margin-left:auto}
+.source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}
+.src-item{display:flex;flex-direction:column;gap:4px;min-width:0}
+.src-label{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.src-item code{font-family:var(--mono);font-size:11.5px;color:#403a55;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(255,255,255,.6);border:1px solid #ebe5dc;padding:7px 10px;border-radius:9px}
+.src-note p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.7}
+kbd{font-family:var(--mono);font-size:10.5px;padding:1px 6px;border-radius:5px;border:1px solid var(--line-2);background:#fff;color:var(--ink-2)}
+
+footer{margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:#9b94a6;font-size:11px;letter-spacing:.02em}
+footer b{font-family:var(--serif);color:#6c647e;font-weight:600;font-size:12px;letter-spacing:.03em}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(18px);opacity:0;transition:opacity .22s,transform .22s;padding:11px 17px;border-radius:13px;background:#171331;border:1px solid rgba(255,255,255,.12);box-shadow:0 16px 40px rgba(15,10,45,.36);color:#fff;font-size:12.5px;z-index:20;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:1220px){
+  .shell{grid-template-columns:340px minmax(0,1fr);margin:18px}
+  .rail-inner{padding:28px 28px 24px}
+  .rail-story h1{font-size:34px}
+  .workspace{padding:26px 32px 30px}
+  .main-grid{grid-template-columns:1fr}
+  .quick{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ops-lead{margin-bottom:12px}
+}
+@media(max-width:1000px){
+  .shell{grid-template-columns:1fr;border-radius:26px;margin:14px}
+  .rail-inner{position:relative;height:auto;min-height:0;overflow:visible;padding:26px 28px 24px;display:grid;grid-template-columns:1fr auto;gap:14px 24px;align-items:center}
+  .brand{grid-column:1}
+  .rail-ver{grid-column:2;margin:0}
+  .rail-story{grid-column:1/-1;margin-top:2px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center}
+  .rail-story .kicker{grid-column:1/-1}
+  .rail-story h1{font-size:32px;margin:0 0 8px;line-height:1.28}
+  .rail-story h1 br{display:none}
+  .rail-story p{font-size:12.5px;max-width:520px}
+  .orbit{grid-column:2;grid-row:2/4;height:150px;margin:0;align-self:center}
+  .orbit svg{width:150px;height:150px}
+  .orbit-chip{display:none}
+  .rail-points{grid-column:1/-1;flex-direction:row;border-top:0;border-bottom:0;gap:18px;flex-wrap:wrap}
+  .rail-points li{border-bottom:0;padding:0;flex:1 1 150px}
+  .rail-foot{grid-column:1/-1;margin-top:0}
+  .lower-grid{grid-template-columns:1fr}
+  .workspace{padding:24px 26px 28px}
+  .intro h2{font-size:30px}
+}
+@media(max-width:720px){
+  .shell{margin:10px;border-radius:22px}
+  .rail-inner{padding:22px 20px 20px}
+  .brand-copy strong{font-size:18px}
+  .rail-story h1{font-size:27px}
+  .rail-story p{display:none}
+  .orbit{display:none}
+  .rail-story{display:block}
+  .rail-points{display:none}
+  .rail-points li{padding-top:8px;border-top:1px solid rgba(255,255,255,.08);flex:none}
+  .rail-points li:first-child{border-top:0;padding-top:0}
+  .rail-points .num{display:none}
+  .rail-points small{display:none}
+  .rail-foot{display:none}
+  .workspace{padding:20px 16px 24px}
+  .topline{padding-bottom:14px;gap:10px}
+  .crumb{font-size:10px}
+  .token-pill{display:none}
+  .intro{padding:22px 0 18px;display:block}
+  .intro h2{font-size:25px;margin-bottom:8px}
+  .intro p{font-size:12.5px}
+  .intro-star{display:none}
+  .metrics{grid-template-columns:1fr;gap:9px;margin-bottom:14px}
+  .metric{padding:12px 14px;border-radius:15px}
+  .metric-ic{width:36px;height:36px;border-radius:11px}
+  .metric b{font-size:14px}
+  .main-grid,.lower-grid{gap:14px}
+  .lower-grid{margin-top:14px}
+  .panel{border-radius:18px}
+  .panel-head,.log-head{padding:18px 18px 14px}
+  .panel-body{padding:16px 18px 18px}
+  .panel-head h3,.log-head h3{font-size:15.5px}
+  .ops-panel .panel-body{padding:14px 14px 16px}
+  .ops-lead{padding:0 4px}
+  .quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .field-grid{grid-template-columns:1fr;gap:14px}
+  .field.span2{grid-column:auto}
+  .db-cards{grid-template-columns:1fr}
+  .db-card{padding:10px 12px}
+  .advanced{margin-top:0}
+  .actions{padding-top:16px;margin-top:16px;align-items:stretch}
+  .action-btns{width:100%}
+  .action-btns .primary{flex:1}
+  .existing-panel{padding:14px}
+  .ex-grid{grid-template-columns:1fr}
+  .source-strip{padding:16px 18px 18px;border-radius:18px}
+  .source-grid{grid-template-columns:1fr;gap:10px}
+  .source-head .sub{margin-left:0;flex-basis:100%}
+  footer{margin-top:18px;font-size:10.5px}
+  #btnRefresh .btn-label{display:none}
+  #btnRefresh{width:46px;padding:0}
+  .state-pill{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="rail-inner">
+      <a class="brand" href="/" aria-label="Kernpad 图形安装向导">
+        <svg class="mark" viewBox="0 0 48 48" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7060ff"/><stop offset=".55" stop-color="#a26bff"/><stop offset="1" stop-color="#e3a0ff"/>
+            </linearGradient>
+          </defs>
+          <rect width="48" height="48" rx="15" fill="url(#brandGrad)"/>
+          <path d="M16 13v22M33 13 18.6 24 34 35" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-copy"><strong>Kernpad</strong><small>Deployment Studio</small></span>
+        <span class="rail-ver" id="railVer">v—</span>
+      </a>
+
+      <div class="rail-story">
+        <span class="kicker">Self-hosted publishing</span>
+        <h1>把文字，<br>安放在<span class="grad">自己</span><br>的服务器上。</h1>
+        <p>一个安静、克制、属于你的内容之家。接下来这几分钟，把它稳稳地装好。</p>
+      </div>
+
+      <div class="orbit" aria-hidden="true">
+        <svg viewBox="0 0 360 360">
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#9d86ff"/><stop offset=".55" stop-color="#61d7e3"/><stop offset="1" stop-color="#d18bff"/>
+            </linearGradient>
+            <radialGradient id="coreGrad" cx="35%" cy="28%" r="80%">
+              <stop offset="0" stop-color="#c7b8ff"/><stop offset=".45" stop-color="#775bff"/><stop offset="1" stop-color="#3326a8"/>
+            </radialGradient>
+            <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="rgba(130,105,255,.32)"/><stop offset="1" stop-color="rgba(130,105,255,0)"/>
+            </radialGradient>
+          </defs>
+          <circle cx="180" cy="180" r="148" fill="url(#halo)"/>
+          <circle class="ring" cx="180" cy="180" r="138"/>
+          <circle class="ring thin spin" cx="180" cy="180" r="112"/>
+          <circle class="ring" cx="180" cy="180" r="84"/>
+          <circle class="ring spin-rev" cx="180" cy="180" r="60" stroke-dasharray="4 9"/>
+          <path class="arc" d="M180 42a138 138 0 0 1 126 82"/>
+          <path class="arc" d="M180 318a138 138 0 0 1-112-58" transform="rotate(28 180 180)"/>
+          <circle class="sat-glow" cx="180" cy="42" r="11"/>
+          <circle class="sat" cx="180" cy="42" r="5.5"/>
+          <circle class="sat-glow" cx="266" cy="238" r="9"/>
+          <circle class="sat" cx="266" cy="238" r="4.5"/>
+          <circle class="sat" cx="96" cy="152" r="4" opacity=".7"/>
+          <rect class="core" x="150" y="150" width="60" height="60" rx="18" fill="url(#coreGrad)" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+          <path d="M169 168v24M191 168 172 180l20 12" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>
+        </svg>
+        <span class="orbit-chip chip-a"><i></i>自动备份</span>
+        <span class="orbit-chip chip-b"><i></i>一键回滚</span>
+      </div>
+
+      <ul class="rail-points">
+        <li><span class="num">01</span><div><b>引导式安装</b><small>无需编辑配置文件</small></div></li>
+        <li><span class="num">02</span><div><b>升级前自动备份</b><small>一键回滚，心里有底</small></div></li>
+        <li><span class="num">03</span><div><b>临时令牌保护</b><small>只在终端运行期间有效</small></div></li>
+      </ul>
+      <div class="rail-foot"><span>Single binary</span><span>SQLite · MySQL · PostgreSQL</span></div>
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <header class="topline">
+      <div class="crumb"><span class="dot"></span> 安装工作台 <span class="sep">/</span> <span id="topStateLabel">正在连接…</span></div>
+      <div class="top-actions">
+        <span class="token-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          临时令牌保护
+        </span>
+        <span class="ver-pill">版本 <b id="verBadge">—</b></span>
+      </div>
+    </header>
+
+    <section class="intro">
+      <div>
+        <span class="eyebrow">Setup · 01</span>
+        <h2 id="heroTitle">为你的新站点，做好上线准备。</h2>
+        <p id="heroLead">填写端口与数据库信息，剩下的交给 Kernpad。已有安装会被自动识别为升级，并先做一次完整备份。</p>
+      </div>
+      <div class="intro-star" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="安装概览">
+      <article class="metric">
+        <div class="metric-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v6c0 4.5 3.4 7.2 8 8 4.6-.8 8-3.5 8-8V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <div class="metric-body"><span class="label">程序版本</span><b id="sumVersion">—</b></div>
+      </article>
+      <article class="metric">
+        <div class="metric-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M3 11h18"/></svg></div>
+        <div class="metric-body"><span class="label">应用目录</span><b id="sumAppDir" class="mono" title="">—</b></div>
+      </article>
+      <article class="metric">
+        <div class="metric-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5l3 2"/></svg></div>
+        <div class="metric-body"><span class="label">当前状态</span><b id="sumState" class="warn">读取中…</b></div>
+      </article>
+    </section>
+
+    <div class="notice" id="existingNotice" role="status">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4 4L19 7"/></svg>
+      <div><b>检测到已有安装</b><p>本次操作会先自动备份再升级，现有配置全部保留。当前端口：<b id="curPort">—</b> · 站点地址：<b id="curBase">—</b></p></div>
+    </div>
+
+    <div class="main-grid">
+      <section class="panel setup-panel" aria-labelledby="setupTitle">
+        <header class="panel-head">
+          <div>
+            <span class="eyebrow">Configuration</span>
+            <h3 id="setupTitle">安装 / 升级设置</h3>
+            <span class="sub" id="panelSubtitle">默认 SQLite，适合大多数人</span>
+          </div>
+          <span class="step-count">01 / 02</span>
+        </header>
+        <div class="panel-body">
+          <div id="configForm">
+            <div class="group">
+              <div class="group-title"><span>基础设置</span><span class="line"></span></div>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="port">Kernpad 监听端口</label>
+                  <input id="port" type="number" min="1" max="65535" value="8080" inputmode="numeric">
+                  <span class="hint">仅新安装生效。监听 <code>127.0.0.1</code>，由面板反向代理对外提供访问。</span>
+                </div>
+                <div class="field">
+                  <label for="baseUrl">站点访问地址 <em>可选</em></label>
+                  <input id="baseUrl" type="url" placeholder="https://blog.example.com" autocomplete="off">
+                  <span class="hint">绑定域名后填写，用于生成链接与 RSS；留空可稍后在后台设置。</span>
+                </div>
+                <div class="field span2">
+                  <label for="dataDir">数据目录 <em>可选</em></label>
+                  <input id="dataDir" type="text" placeholder="/opt/kernpad/data" autocomplete="off">
+                  <span class="hint">数据库、媒体、备份与配置密钥都保存在这里；留空使用应用目录下的 data。</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="group">
+              <div class="group-title"><span>数据库</span><span class="line"></span></div>
+              <div class="db-cards" role="radiogroup" aria-label="数据库类型">
+                <button type="button" class="db-card active" data-driver="sqlite" role="radio" aria-checked="true">
+                  <span class="db-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6.5v11L12 21l7-3.5v-11L12 3Z"/><path d="m5 6.5 7 3.5 7-3.5M12 10v11"/></svg></span>
+                  <span class="db-txt"><b>SQLite</b><small>零配置 · 单文件</small></span>
+                </button>
+                <button type="button" class="db-card" data-driver="mysql" role="radio" aria-checked="false">
+                  <span class="db-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span>
+                  <span class="db-txt"><b>MySQL</b><small>MariaDB 兼容</small></span>
+                </button>
+                <button type="button" class="db-card" data-driver="postgres" role="radio" aria-checked="false">
+                  <span class="db-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4c-3 0-5 2.4-5 5.5 0 4.3 2.6 6.8 4.3 8.7.8.9 1.2 1.8 2.1 1.8 1.4 0 1.6-2.2 1.6-4.3 1.4 1 3 1.1 4.1.3 1.7-1.2 2.9-3.4 2.9-6.4C19 6.4 17 4 14 4c-1.9 0-3.5.7-5 .7-.7 0-1.2-.2-1.3-.2"/><path d="M11 19.5c0-2.4.1-5.4 1.1-7.2.6-1.1 1.7-1.8 3-2"/></svg></span>
+                  <span class="db-txt"><b>PostgreSQL</b><small>独立部署首选</small></span>
+                </button>
+              </div>
+              <select id="driver" class="sr-only" aria-hidden="true" tabindex="-1">
+                <option value="sqlite">SQLite（推荐，零配置，单文件）</option>
+                <option value="mysql">MySQL / MariaDB</option>
+                <option value="postgres">PostgreSQL</option>
+              </select>
+              <p class="driver-hint" id="driverHint">默认 SQLite，无需额外配置，适合大多数站点。</p>
+              <div id="dbFields">
+                <div class="field" style="margin-bottom:14px">
+                  <label for="dsn">数据库连接串 DSN <em>选填；填了则忽略下面各字段</em></label>
+                  <textarea id="dsn" placeholder="mysql: user:pass@tcp(127.0.0.1:3306)/kernpad?charset=utf8mb4..." spellcheck="false"></textarea>
+                </div>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="dbHost">数据库主机</label>
+                    <input id="dbHost" type="text" value="127.0.0.1" autocomplete="off">
+                  </div>
+                  <div class="field">
+                    <label for="dbPort">数据库端口 <em>默认 3306 / 5432</em></label>
+                    <input id="dbPort" type="number" min="1" max="65535" placeholder="3306" inputmode="numeric">
+                  </div>
+                  <div class="field">
+                    <label for="dbName">数据库名</label>
+                    <input id="dbName" type="text" value="kernpad" autocomplete="off">
+                  </div>
+                  <div class="field">
+                    <label for="dbUser">数据库用户</label>
+                    <input id="dbUser" type="text" value="kernpad" autocomplete="off">
+                  </div>
+                </div>
+                <div class="field" style="margin-top:14px">
+                  <label for="dbPass">数据库密码</label>
+                  <input id="dbPass" type="password" autocomplete="new-password">
+                  <div class="db-test-row" style="display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap">
+                    <button class="ghost" id="btnTestDb" type="button">测试数据库连接</button>
+                    <span id="dbTestResult" class="hint" role="status"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="existing-panel" id="existingPanel" hidden>
+            <h4>现有站点已经就绪</h4>
+            <p>升级过程会自动创建一份完整备份，原有配置、数据、主题与插件都会保留。</p>
+            <div class="ex-grid">
+              <div class="ex-item"><span>监听端口</span><b id="exPort">—</b></div>
+              <div class="ex-item"><span>数据库</span><b id="exDriver">—</b></div>
+              <div class="ex-item"><span>站点地址</span><b id="exBase" class="txt">—</b></div>
+              <div class="ex-item"><span>数据目录</span><b id="exData">—</b></div>
+            </div>
+          </div>
+
+          <details class="advanced" id="advancedBox">
+            <summary>
+              <span class="adv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span>
+              <span class="adv-text"><b>进阶设置</b><small>自动备份、远端同步、反向代理</small></span>
+              <span class="adv-chev"><svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg></span>
+            </summary>
+            <div class="adv-body">
+              <div class="field-grid">
+                <div class="field">
+                  <label for="keepBackups">备份保留数量</label>
+                  <input id="keepBackups" type="number" min="0" max="10000" placeholder="10" inputmode="numeric">
+                  <span class="hint">0 表示不自动清理旧备份。</span>
+                </div>
+                <div class="field">
+                  <label for="backupSchedule">自动备份计划 <em>可选</em></label>
+                  <input id="backupSchedule" type="text" placeholder="03:30 / hourly / daily / off" autocomplete="off">
+                  <span class="hint">填写时刻或周期后创建每日备份定时器；off 关闭。</span>
+                </div>
+                <div class="field">
+                  <label for="proxyDomain">反向代理域名 <em>可选</em></label>
+                  <input id="proxyDomain" type="text" placeholder="blog.example.com" autocomplete="off">
+                  <span class="hint">填写后可生成 Nginx / Caddy 反向代理配置片段。</span>
+                </div>
+                <div class="field">
+                  <label for="proxyType">反向代理类型</label>
+                  <select id="proxyType">
+                    <option value="nginx">Nginx / OpenResty</option>
+                    <option value="caddy">Caddy</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="backupRemote">远端备份地址 <em>可选</em></label>
+                <input id="backupRemote" type="text" placeholder="user@host:/backup/kernpad 或 rsync://..." autocomplete="off">
+                <span class="hint">每次备份后通过 rsync / scp 同步到远端；无 rsync 时使用 scp。</span>
+              </div>
+              <div class="group-title" style="margin-top:16px"><span>HTTPS 证书</span><span class="line"></span></div>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="acmeDomain">证书域名 <em>可选</em></label>
+                  <input id="acmeDomain" type="text" placeholder="blog.example.com" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="acmeEmail">证书邮箱 <em>可选</em></label>
+                  <input id="acmeEmail" type="email" placeholder="admin@example.com" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="acmeWebroot">HTTP-01 验证目录</label>
+                  <input id="acmeWebroot" type="text" placeholder="/var/www/html" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label>Let's Encrypt 测试环境</label>
+                  <label style="display:flex;align-items:center;gap:8px;font-size:13px"><input id="acmeStaging" type="checkbox"> 使用 staging 证书（调试用）</label>
+                </div>
+              </div>
+              <button class="ghost" id="btnCert" type="button" style="margin-top:10px">申请 / 续期 HTTPS 证书</button>
+            </div>
+          </details>
+
+          <div class="actions">
+            <div class="action-copy">
+              <b id="actionTitle">一键安装</b>
+              <small id="actionSub">安全、可回滚；完成后自动校验服务状态</small>
+            </div>
+            <div class="action-btns">
+              <button class="ghost" id="btnPreflight" type="button">环境预检</button>
+              <button class="ghost" id="btnRefresh" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+                <span class="btn-label">刷新状态</span>
+              </button>
+              <button class="primary" id="btnInstall" data-primary type="button">
+                <span id="btnInstallLabel">一键安装 Kernpad</span>
+                <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="notice" id="preflightResult" hidden style="margin-top:14px"></div>
+          <div class="result" id="result" role="status">
+            <div class="result-head">
+              <span class="result-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4 4L19 7"/></svg></span>
+              <h4 id="resultTitle">安装完成</h4>
+            </div>
+            <p id="resultText">Kernpad 已启动。请先关闭本页面的公网访问，再打开 Kernpad 完成首次管理员创建。</p>
+            <a id="openLink" href="#" target="_blank" rel="noopener">打开 Kernpad <span aria-hidden="true">→</span></a>
+            <div class="next" id="resultNext">首次访问会进入 /install 安装向导；之后可在宝塔 / 1Panel 中把域名反向代理到 http://127.0.0.1:8080。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel ops-panel" aria-labelledby="opsTitle">
+        <header class="panel-head">
+          <div>
+            <span class="eyebrow">Operations</span>
+            <h3 id="opsTitle">日常运维</h3>
+          </div>
+        </header>
+        <div class="panel-body">
+          <p class="ops-lead">查看状态、体检、备份与回滚，都在同一个地方完成。</p>
+          <div class="quick">
+            <button type="button" class="op-card" data-action="status">
+              <span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12L17 12h4"/></svg></span>
+              <span class="op-txt"><b>查看状态</b><small>服务与数据库</small></span>
+            </button>
+            <button type="button" class="op-card" data-action="doctor">
+              <span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v4l-4 8a3 3 0 0 0 2.7 4.4h8.6A3 3 0 0 0 19 15l-4-8V3"/><path d="M8 3h8M8.5 14h7"/></svg></span>
+              <span class="op-txt"><b>系统体检</b><small>环境与依赖自检</small></span>
+            </button>
+            <button type="button" class="op-card" data-action="plan">
+              <span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h10M4 19h7"/><path d="m17 14 4 3-4 3v-6Z"/></svg></span>
+              <span class="op-txt"><b>预演计划</b><small>先看步骤，不改动</small></span>
+            </button>
+            <button type="button" class="op-card" data-action="backup">
+              <span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M8 10l4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+              <span class="op-txt"><b>立即备份</b><small>创建完整快照</small></span>
+            </button>
+            <button type="button" class="op-card" data-action="backups">
+              <span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Z"/><path d="M4 7v5c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5"/></svg></span>
+              <span class="op-txt"><b>查看备份</b><small>历史、大小与时间</small></span>
+            </button>
+            <button type="button" class="op-card" data-action="verify-backup">
+              <span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 7 7 9 4-2 7-4.6 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <span class="op-txt"><b>校验备份</b><small>完整性快速检查</small></span>
+            </button>
+            <button type="button" class="op-card" data-action="rollback">
+              <span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-2"/></svg></span>
+              <span class="op-txt"><b>回滚最新备份</b><small>回到上一个稳定版本</small></span>
+            </button>
+            <button type="button" class="op-card" data-action="uninstall">
+              <span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span>
+              <span class="op-txt"><b>卸载程序</b><small>保留数据与备份</small></span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="lower-grid">
+      <section class="panel status-panel" aria-labelledby="statusTitle">
+        <header class="panel-head">
+          <div>
+            <span class="eyebrow">System snapshot</span>
+            <h3 id="statusTitle">当前安装状态</h3>
+          </div>
+          <span class="sub" id="statusUpdated">—</span>
+        </header>
+        <div class="panel-body">
+          <div class="terminal">
+            <div class="terminal-top"><span class="term-dots"><i></i><i></i><i></i></span><span>kernpad · status</span></div>
+            <pre class="status-text" id="statusText">正在读取…</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel log-panel" aria-labelledby="logTitle">
+        <header class="log-head">
+          <div>
+            <span class="eyebrow">Live output</span>
+            <h3 id="logTitle">执行日志</h3>
+            <a href="/api/logs/download" style="font-size:12px;color:var(--purple);text-decoration:none;margin-left:auto">下载安装日志</a>
+          </div>
+          <span class="job-state" id="jobState"><span class="state-dot"></span><span id="jobStateText">等待操作</span></span>
+        </header>
+        <div class="panel-body" style="padding-top:18px">
+          <div class="terminal">
+            <div class="terminal-top"><span class="term-dots"><i></i><i></i><i></i></span><span>installer · output</span></div>
+            <pre id="log"><span class="placeholder">点击任意操作开始，安装或升级过程会实时显示在这里…</span></pre>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="source-strip" aria-labelledby="sourceTitle">
+      <div class="source-head">
+        <span class="eyebrow">Source</span>
+        <h3 id="sourceTitle">安装源信息</h3>
+        <span class="sub">本页面只在启动它的终端运行期间有效</span>
+      </div>
+      <div class="source-grid">
+        <div class="src-item"><span class="src-label">待安装程序</span><code id="srcBinary">—</code></div>
+        <div class="src-item"><span class="src-label">安装脚本</span><code id="srcScript">—</code></div>
+        <div class="src-item"><span class="src-label">应用目录</span><code id="srcAppDir">—</code></div>
+        <div class="src-item src-note"><span class="src-label">安装完成后</span><p>回到启动本界面的终端按 <kbd>Ctrl</kbd> + <kbd>C</kbd> 关闭网页安装器；临时放行的 8090 端口也请关闭。</p></div>
+      </div>
+    </section>
+
+    <footer>
+      <span><b>Kernpad</b> · 安静地写，长久地存。</span>
+      <span>Self-hosted with care · Single binary · Open standards</span>
+    </footer>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const TOKEN = "__INSTALLER_TOKEN__";
+const $ = (id) => document.getElementById(id);
+let existing = false;
+let detected = {port: 8080, baseUrl: '', dataDir: '', driver: 'sqlite'};
+let polling = null;
+let busy = false;
+let toastTimer = null;
+
+function toast(msg){
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('show'), 3200);
+}
+function apiHeaders(json){
+  const h = {'X-Kernpad-Token': TOKEN};
+  if(json){h['Content-Type'] = 'application/json';}
+  return h;
+}
+function setJobState(kind, text){
+  const el = $('jobState');
+  el.classList.remove('running','ok','bad');
+  if(kind){el.classList.add(kind);}
+  $('jobStateText').textContent = text;
+}
+function setBusy(v){
+  busy = v;
+  document.querySelectorAll('button').forEach(b=>{
+    if(b.id === 'btnRefresh'){return;}
+    b.disabled = v;
+  });
+  syncOps();
+  const label = existing ? '开始升级（自动备份）' : '一键安装 Kernpad';
+  $('btnInstallLabel').textContent = v ? '执行中，请稍候…' : label;
+  if(v){
+    setJobState('running', '执行中');
+  }
+}
+function setDriver(value){
+  const allowed = ['sqlite', 'mysql', 'postgres'];
+  const driver = allowed.indexOf(value) >= 0 ? value : 'sqlite';
+  $('driver').value = driver;
+  document.querySelectorAll('.db-card').forEach(card=>{
+    const on = card.dataset.driver === driver;
+    card.classList.toggle('active', on);
+    card.setAttribute('aria-checked', on ? 'true' : 'false');
+  });
+  const hints = {
+    sqlite: '默认 SQLite，无需额外配置，适合大多数站点。',
+    mysql: '请先在宝塔 / 1Panel 中创建空数据库与用户，再填写连接信息。',
+    postgres: '请先创建空数据库与用户；推荐 PostgreSQL 14 及以上版本。'
+  };
+  $('driverHint').textContent = hints[driver];
+  $('dbFields').classList.toggle('show', driver !== 'sqlite' && !existing);
+  $('dbPort').placeholder = driver === 'postgres' ? '5432' : '3306';
+}
+function driverChanged(){
+  setDriver($('driver').value);
+}
+function applyMode(){
+  $('existingNotice').classList.toggle('show', existing);
+  $('existingNotice').style.display = existing ? 'flex' : 'none';
+  $('panelSubtitle').textContent = existing ? '已检测到已有安装：升级将自动备份并保留现有配置' : '默认 SQLite，适合大多数人';
+  $('configForm').style.display = existing ? 'none' : '';
+  $('existingPanel').hidden = !existing;
+  $('heroTitle').textContent = existing ? '让现有站点，平稳升级。' : '为你的新站点，做好上线准备。';
+  $('heroLead').textContent = existing
+    ? '检测到已经运行中的 Kernpad。升级前会自动创建完整备份，配置、数据、主题与插件全部保留。'
+    : '填写端口与数据库信息，剩下的交给 Kernpad。已有安装会被自动识别为升级，并先做一次完整备份。';
+  $('topStateLabel').textContent = existing ? '已安装 · 可升级' : '全新安装';
+  $('actionTitle').textContent = existing ? '升级到新版本' : '一键安装';
+  $('actionSub').textContent = existing
+    ? '升级前自动备份，出错可一键回滚'
+    : '安全、可回滚；完成后自动校验服务状态';
+  $('curPort').textContent = String(detected.port);
+  $('curBase').textContent = detected.baseUrl || '未设置（使用当前访问地址）';
+  $('exPort').textContent = String(detected.port);
+  $('exDriver').textContent = (detected.driver || 'sqlite').toUpperCase();
+  $('exBase').textContent = detected.baseUrl || '使用当前访问地址';
+  $('exData').textContent = detected.dataDir || '应用目录 /data';
+  $('advancedBox').open = existing ? false : $('advancedBox').open;
+  if(!busy){
+    $('btnInstallLabel').textContent = existing ? '开始升级（自动备份）' : '一键安装 Kernpad';
+  }
+  syncOps();
+  driverChanged();
+}
+function syncOps(){
+  const installOnly = ['backup', 'backups', 'verify-backup', 'rollback', 'uninstall'];
+  document.querySelectorAll('.op-card').forEach(b=>{
+    if(installOnly.indexOf(b.dataset.action) >= 0){
+      b.disabled = busy || !existing;
+      b.title = (!existing && !busy) ? '安装完成后可用' : '';
+    }
+  });
+}
+async function loadStatus(){
+  try{
+    const r = await fetch('/api/status', {headers: apiHeaders(false), cache:'no-store'});
+    const data = await r.json();
+    if(!r.ok){throw new Error(data.error || ('HTTP ' + r.status));}
+    existing = !!data.existing;
+    const d = data.defaults || {};
+    detected = {
+      port: parseInt(d.port, 10) || 8080,
+      baseUrl: (d.baseUrl || '').trim(),
+      dataDir: (d.dataDir || '').trim(),
+      driver: d.driver || 'sqlite'
+    };
+    $('verBadge').textContent = data.version || '—';
+    $('railVer').textContent = 'v' + (data.version || '—');
+    $('sumVersion').textContent = data.version || '—';
+    $('sumAppDir').textContent = data.appDir || '—';
+    $('sumAppDir').title = data.appDir || '';
+    $('sumState').textContent = existing ? '已安装（将升级）' : '未安装（将全新安装）';
+    $('sumState').className = existing ? 'ok' : 'warn';
+    if(existing){
+      $('port').value = String(detected.port);
+      $('baseUrl').value = detected.baseUrl;
+      $('dataDir').value = detected.dataDir;
+      $('driver').value = detected.driver;
+    }
+    $('srcBinary').textContent = data.binary || '—';
+    $('srcScript').textContent = data.script || '—';
+    $('srcAppDir').textContent = data.appDir || '—';
+    $('statusText').textContent = data.statusText || '暂无状态信息';
+    $('statusUpdated').textContent = '更新于 ' + new Date().toLocaleTimeString('zh-CN', {hour12:false});
+    applyMode();
+  }catch(e){
+    $('statusText').textContent = '读取状态失败：' + e.message;
+    $('sumState').textContent = '读取失败';
+    $('sumState').className = 'warn';
+    toast('读取状态失败：' + e.message);
+  }
+}
+function buildPayload(action){
+  return {
+    action: action,
+    port: parseInt($('port').value, 10) || 8080,
+    baseUrl: $('baseUrl').value.trim(),
+    dataDir: $('dataDir').value.trim(),
+    driver: $('driver').value,
+    dsn: $('dsn').value.trim(),
+    dbHost: $('dbHost').value.trim(),
+    dbPort: $('dbPort').value.trim(),
+    dbName: $('dbName').value.trim(),
+    dbUser: $('dbUser').value.trim(),
+    dbPass: $('dbPass').value,
+    keepBackups: $('keepBackups').value.trim(),
+    backupSchedule: $('backupSchedule').value.trim(),
+    backupRemote: $('backupRemote').value.trim(),
+    proxyDomain: $('proxyDomain').value.trim(),
+    proxyType: $('proxyType').value,
+    acmeDomain: $('acmeDomain').value.trim(),
+    acmeEmail: $('acmeEmail').value.trim(),
+    acmeWebroot: $('acmeWebroot').value.trim(),
+    acmeStaging: $('acmeStaging').checked
+  };
+}
+function showInstallResult(wasExisting){
+  const port = detected.port || parseInt($('port').value, 10) || 8080;
+  const base = (detected.baseUrl || $('baseUrl').value.trim() || '');
+  $('openLink').href = base ? base.replace(/\/+$/,'') + '/' : (location.protocol + '//' + location.hostname + ':' + port + '/');
+  $('resultTitle').textContent = wasExisting ? '升级完成' : '安装完成';
+  $('resultText').textContent = wasExisting
+    ? 'Kernpad 已升级并重启，原有配置、端口与数据保持不变。'
+    : 'Kernpad 已启动。请先关闭本页面的公网访问，再打开 Kernpad 完成首次管理员创建。';
+  $('resultNext').textContent = wasExisting
+    ? ('当前站点监听端口：' + port + '；如需调整端口、域名或数据库，请修改配置文件后重启服务，或在宝塔 / 1Panel 中更新反向代理。')
+    : ('首次访问会进入 /install 安装向导；之后可在宝塔 / 1Panel 中把域名反向代理到 http://127.0.0.1:' + port + '。');
+  $('result').classList.add('show');
+}
+async function startAction(action){
+  if(busy){return;}
+  if(action === 'rollback'){
+    if(!confirm('确定停止 Kernpad 服务并回滚到最新备份吗？\n回滚期间站点会短暂中断。')){return;}
+  }
+  if(action === 'uninstall'){
+    if(!confirm('确定卸载 Kernpad 服务吗？\n程序、配置和 systemd 服务会被移除，数据库、媒体和备份会保留。')){return;}
+  }
+  if(action === 'install' && !existing && $('driver').value !== 'sqlite' && !$('dsn').value.trim() && !$('dbPass').value){
+    toast('请填写数据库密码，或填写 DSN');return;
+  }
+  setBusy(true);
+  $('result').classList.remove('show');
+  $('log').textContent = '';
+  const labels = {install: existing ? '升级' : '安装', plan:'预演计划', doctor:'系统体检', backup:'创建备份', 'verify-backup':'校验备份', status:'读取状态', backups:'查看备份', rollback:'回滚', uninstall:'卸载', logs:'查看日志', cert:'HTTPS 证书申请'};
+  setJobState('running', (labels[action] || action) + '执行中…');
+  try{
+    const r = await fetch('/api/action', {method:'POST', headers: apiHeaders(true), body: JSON.stringify(buildPayload(action))});
+    const data = await r.json();
+    if(!r.ok){
+      if(data.jobId){toast(data.error || '已有任务正在执行');pollJob(data.jobId, action);return;}
+      throw new Error(data.error || ('HTTP ' + r.status));
+    }
+    pollJob(data.jobId, action);
+  }catch(e){
+    setBusy(false);
+    setJobState('bad', '启动失败');
+    $('log').textContent = '启动失败：' + e.message;
+    toast('启动失败：' + e.message);
+  }
+}
+function pollJob(jobId, action){
+  if(polling){clearInterval(polling);}
+  polling = setInterval(async ()=>{
+    try{
+      const r = await fetch('/api/job?id=' + encodeURIComponent(jobId), {headers: apiHeaders(false), cache:'no-store'});
+      const data = await r.json();
+      if(!r.ok){throw new Error(data.error || ('HTTP ' + r.status));}
+      const log = $('log');
+      const stick = log.scrollTop + log.clientHeight >= log.scrollHeight - 24;
+      const clean = (data.output || '（等待输出…）').replace(/\x1b\[[0-9;]*m/g, '');
+      log.textContent = clean;
+      if(stick){log.scrollTop = log.scrollHeight;}
+      if(!data.done){return;}
+      clearInterval(polling);
+      polling = null;
+      setBusy(false);
+      if(data.exitCode === 0){
+        setJobState('ok', '执行完成');
+        const wasExisting = existing;
+        if(action === 'install'){
+          await loadStatus();
+          showInstallResult(wasExisting);
+          toast(wasExisting ? '升级完成，站点已恢复运行' : '安装完成，Kernpad 已启动');
+        }else{
+          await loadStatus();
+          toast(({status:'状态已刷新', doctor:'体检完成，请查看输出', plan:'计划预演完成', backup:'备份已创建', backups:'备份列表已读取', 'verify-backup':'备份校验完成', rollback:'回滚完成', uninstall:'卸载完成', logs:'日志已读取', cert:'HTTPS 证书已处理'})[action] || '执行完成');
+        }
+      }else{
+        setJobState('bad', '执行失败（退出码 ' + data.exitCode + '）');
+        toast('执行失败，请查看日志输出');
+        await loadStatus();
+      }
+    }catch(e){
+      clearInterval(polling);
+      polling = null;
+      setBusy(false);
+      setJobState('bad', '查询任务失败');
+      toast('查询任务失败：' + e.message);
+    }
+  }, 450);
+}
+$('btnInstall').addEventListener('click', ()=>startAction('install'));
+$('btnCert').addEventListener('click', ()=>startAction('cert'));
+$('btnRefresh').addEventListener('click', loadStatus);
+function escHtml(s){return String(s == null ? '' : s).replace(/[&<>"]/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));}
+$('btnTestDb').addEventListener('click', async ()=>{
+  const box = $('dbTestResult');
+  box.style.color = '';
+  box.textContent = '正在连接数据库…';
+  try{
+    const r = await fetch('/api/action', {method:'POST', headers: apiHeaders(true), body: JSON.stringify(buildPayload('test-db'))});
+    const data = await r.json();
+    if(!r.ok){throw new Error(data.error || ('HTTP ' + r.status));}
+    box.style.color = 'var(--ok, #2a9b5a)';
+    box.textContent = '✓ ' + (data.message || '连接成功');
+  }catch(e){
+    box.style.color = 'var(--danger, #c0392b)';
+    box.textContent = '✗ ' + e.message;
+  }
+});
+$('btnPreflight').addEventListener('click', async ()=>{
+  const box = $('preflightResult');
+  box.hidden = false;
+  box.textContent = '正在检查环境…';
+  try{
+    const r = await fetch('/api/preflight', {headers: apiHeaders(false), cache:'no-store'});
+    const data = await r.json();
+    if(!r.ok){throw new Error(data.error || ('HTTP ' + r.status));}
+    const checks = data.checks || [];
+    const okCount = checks.filter(c=>c.status === 'ok').length;
+    box.innerHTML = '<div style="width:100%"><b>环境预检：' + (data.ok ? '通过' : '存在需要处理的问题') + '（' + okCount + '/' + checks.length + ' 正常）</b>'
+      + checks.map(c=>'<div style="margin-top:6px;font-size:12px">' + (c.status === 'ok' ? '✓' : c.status === 'warn' ? '!' : '✗') + ' <b>' + escHtml(c.label) + '：</b>' + escHtml(c.detail || '') + '</div>').join('')
+      + '</div>';
+  }catch(e){
+    box.textContent = '预检失败：' + e.message;
+  }
+});
+$('driver').addEventListener('change', driverChanged);
+document.querySelectorAll('.db-card').forEach(card=>{
+  card.addEventListener('click', ()=>{
+    setDriver(card.dataset.driver);
+    $('driver').dispatchEvent(new Event('change'));
+  });
+});
+document.querySelectorAll('.quick button').forEach(b=>{
+  b.addEventListener('click', ()=>startAction(b.dataset.action));
+});
+loadStatus();
+setDriver('sqlite');
+</script>
+</body>
+</html>

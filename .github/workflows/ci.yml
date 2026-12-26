@@ -1,0 +1,156 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Go build & test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # assets.go embeds web/admin/dist, which is a build output and is not tracked.
+      # Build it before go vet/test/build so a clean checkout has embeddable assets.
+      - name: Build admin assets
+        run: |
+          cd web/admin
+          pnpm install --frozen-lockfile
+          pnpm build
+
+      - name: go vet
+        run: go vet ./...
+
+      - name: go test
+        run: go test ./...
+
+      - name: go test -race
+        run: go test -race ./...
+
+      - name: go build
+        run: go build -o /tmp/kernpad ./cmd/kernpad
+
+  admin:
+    name: Admin build (Vue + Vite)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web/admin
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: |
+          if [ -f pnpm-lock.yaml ]; then
+            pnpm install --frozen-lockfile
+          else
+            pnpm install
+          fi
+
+      - name: Build admin
+        run: pnpm build
+
+  e2e:
+    name: E2E · Chromium / Firefox / WebKit + axe
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build admin and server
+        run: |
+          cd web/admin
+          pnpm install --frozen-lockfile
+          pnpm build
+          cd ../..
+          go build -o /tmp/kernpad-e2e ./cmd/kernpad
+
+      - name: Start isolated Kernpad
+        run: |
+          mkdir -p /tmp/kp-e2e-data
+          : > /tmp/kp-e2e.toml
+          KERNPAD_DATA_DIR=/tmp/kp-e2e-data KERNPAD_ADDR=127.0.0.1:8080 \
+            KERNPAD_BASE_URL=http://127.0.0.1:8080 KERNPAD_LOG_LEVEL=error \
+            nohup /tmp/kernpad-e2e -config /tmp/kp-e2e.toml >/tmp/kp-e2e.log 2>&1 &
+          for i in $(seq 1 40); do
+            curl -fsS http://127.0.0.1:8080/healthz >/dev/null && break
+            sleep 0.5
+          done
+          curl -fsS http://127.0.0.1:8080/healthz
+
+      - name: Install E2E dependencies and browsers
+        run: |
+          cd e2e
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium firefox webkit
+
+      - name: Run browser matrix + axe
+        env:
+          KP_BASE: http://127.0.0.1:8080
+          KP_E2E_USER: admin
+          KP_E2E_PASS: Kernpad@2026
+        run: |
+          cd e2e
+          npx playwright test
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: e2e/playwright-report
+          if-no-files-found: ignore

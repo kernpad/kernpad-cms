@@ -1,0 +1,11 @@
+{{ define "error-content" }}
+<section class="wrap section error-page">
+  <div class="error-code" aria-hidden="true">{{ .ErrorCode }}</div>
+  <h1 class="page-title">{{ .Title }}</h1>
+  <p class="muted">{{ if and (eq .ErrorCode 404) .Site.NotFoundText }}{{ .Site.NotFoundText }}{{ else }}{{ .Description }}{{ end }}</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="/">{{ .T.back_home }}</a>
+    <a class="btn btn-ghost" href="/search">{{ .T.search_posts }}</a>
+  </div>
+</section>
+{{ end }}

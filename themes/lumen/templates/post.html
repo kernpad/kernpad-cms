@@ -1,0 +1,72 @@
+{{ define "post-content" }}
+<article class="post">
+  <div class="wrap post-wrap">
+    <nav class="breadcrumb" aria-label="{{ index .T "breadcrumb" }}">
+      <a href="/">{{ index .T "home" }}</a><span aria-hidden="true">/</span>
+      {{ if .Post.Categories }}<a href="/categories/{{ (index .Post.Categories 0).Slug }}">{{ (index .Post.Categories 0).Name }}</a><span aria-hidden="true">/</span>{{ end }}
+      <span aria-current="page">{{ .Post.Title }}</span>
+    </nav>
+
+    <header class="post-head">
+      {{ if .LangLinks }}<nav class="lang-switch" aria-label="Language">{{ range .LangLinks }}<a href="{{ .URL }}" hreflang="{{ .Lang }}">{{ .Label }}</a>{{ end }}</nav>{{ end }}
+      <h1 class="post-title">{{ .Post.Title }}</h1>
+      {{ if .Post.Excerpt }}<p class="post-excerpt">{{ .Post.Excerpt }}</p>{{ end }}
+      <div class="post-meta">
+        <span class="avatar" aria-hidden="true">{{ initials .Post.AuthorName }}</span>
+        <span class="post-meta-text">
+          <span class="post-author">{{ .Post.AuthorName }}</span>
+          <span class="post-meta-sub">
+            <time datetime="{{ dateISO .Post.PublishedAt }}">{{ dateISO .Post.PublishedAt }}</time>
+            <span class="dot" aria-hidden="true">·</span>
+            <span>{{ index .T "reading" }} {{ readingTime .Post.ContentRaw }} {{ index .T "min_read" }}</span>
+          </span>
+        </span>
+      </div>
+    </header>
+
+    {{ if .Post.CoverURL }}
+    <figure class="post-cover"><picture>{{ if .Post.CoverWebP }}<source type="image/webp" srcset="{{ .Post.CoverWebP }}">{{ end }}<img src="{{ .Post.CoverURL }}" alt="" width="1200" height="630"></picture></figure>
+    {{ end }}
+
+    <div class="article-shell"><aside class="article-toc" data-toc hidden><p class="toc-title">{{ index .T "toc" }}</p><nav class="toc-nav" data-toc-nav></nav></aside><div class="prose">{{ safeHTML .Post.ContentHTML }}</div>
+
+    {{ if .Post.Tags }}
+    <div class="post-tags">
+      {{ range .Post.Tags }}<a class="chip" href="/tags/{{ .Slug }}">#{{ .Name }}</a>{{ end }}
+    </div>
+    {{ end }}
+
+    {{ if or .Prev .Next }}
+    <nav class="post-nav" aria-label="{{ index .T "prev" }} / {{ index .T "next" }}">
+      {{ with .Prev }}<a class="post-nav-item" href="{{ .URL }}"><span class="post-nav-label">← {{ index $.T "prev" }}</span><span class="post-nav-title">{{ .Title }}</span></a>{{ end }}
+      {{ with .Next }}<a class="post-nav-item is-next" href="{{ .URL }}"><span class="post-nav-label">{{ index $.T "next" }} →</span><span class="post-nav-title">{{ .Title }}</span></a>{{ end }}
+    </nav>
+    {{ end }}
+    </div>
+  </div>
+
+  {{ if .Fields }}
+<div class="wrap post-fields-wrap">
+  <section class="post-fields">
+    <h2>{{ index .T "more_info" }}</h2>
+    <dl>
+      {{ range .Fields }}<div class="post-field"><dt>{{ .Label }}</dt><dd>{{ .Value }}</dd></div>{{ end }}
+    </dl>
+  </section>
+</div>
+{{ end }}
+{{ if .Webmentions }}
+<div class="wrap post-webmentions-wrap">
+  <section class="post-webmentions">
+    <h2>{{ index .T "webmentions_title" }}</h2>
+    <ul>
+      {{ range .Webmentions }}<li><a href="{{ .Source }}" rel="nofollow noopener" target="_blank">{{ if .AuthorName }}{{ .AuthorName }}{{ else }}{{ index .T "source" }}{{ end }}</a>：{{ .Excerpt }}</li>{{ end }}
+    </ul>
+  </section>
+</div>
+{{ end }}
+<div class="wrap post-comments-wrap">
+    {{ template "comments" . }}
+  </div>
+</article>
+{{ end }}
